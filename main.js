@@ -2,7 +2,7 @@ import * as THREE from './vendor/three/build/three.module.js';
 window.THREE = THREE;
 import { OrbitControls } from './vendor/three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from './vendor/three/examples/jsm/objects/Sky.js';
-import { installRealisticWorld, createHumanoidCharacter, createHeroModel, AVATAR_PRESETS, configureStationLayout } from './realistic-assets.js?v=309.0.0';
+import { installRealisticWorld, createHumanoidCharacter, createHeroModel, AVATAR_PRESETS, configureStationLayout } from './realistic-assets.js?v=312.0.0';
 
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -68,37 +68,46 @@ function dismissBoot() {
 }
 window.dismissBoot = dismissBoot;
 
-// ── Mission Checkpoints Catalog (17 Official Onboarding Stations - Expanded Map) ──
+// ── Mission Checkpoints Catalog (18 Official Onboarding Stations - Kingdom Map) ──
 const SEED = [
-  { id: 0, name: 'Recepción & Kit de Expedición', desc: 'Recepción inicial, entrega de equipamiento de trabajo (laptop, credencial) y orientación de bienvenida.', region: 'Portal de Bienvenida', x: -360, z: 60, baseY: 1.0, type: 'welcome', hidden: true },
-  { id: 1, name: 'Recepción & Kit de Expedición', desc: 'Recepción inicial, entrega de equipamiento de trabajo (laptop, credencial) y orientación de bienvenida.', region: 'Portal de Bienvenida', x: -360, z: 60, baseY: 1.0, type: 'welcome' },
-  { id: 2, name: 'Pacto & Beneficios', desc: 'Firma formal del contrato individual de trabajo, alta de expediente laboral y catálogo de prestaciones y beneficios.', region: 'Portal de Bienvenida', x: -290, z: -40, baseY: 2.5, type: 'sanctuary' },
-  { id: 3, name: 'Hoy Comienza tu Historia', desc: 'Bienvenida al grupo en sala, presentaciones breves, expectativas compartidas y explicación de la agenda del día.', region: 'Plaza de Integración', x: -225, z: -115, baseY: 4.5, type: 'integration' },
-  { id: 4, name: 'Conoce de qué Formas Parte', desc: 'Historia breve, relación Bradesco–Bradescard, modelo de negocio, clientes, productos, cultura y estructura general.', region: 'Plaza de Integración', x: -150, z: -15, baseY: 1.5, type: 'history' },
-  { id: 5, name: 'Nos Cuidamos, Cuidamos la Confianza', desc: 'Protección Civil, protocolos de emergencia y cuidados esenciales de accesos e información corporativa.', region: 'Plaza de Integración', x: -90, z: 65, baseY: 3.5, type: 'safety' },
-  { id: 6, name: 'Pausa de Recarga', desc: 'Espacio de descanso, recarga de energía y café previo al bloque operativo.', region: 'Oasis de Descanso', x: -25, z: 125, baseY: 5.0, type: 'garden' },
-  // Bloque Temático: Muévete con Confianza (Estaciones 7 a 10)
-  { id: 7, name: 'Humand & Comedor', desc: 'Uso de la App Humand para registro de entradas/salidas, incidencias y lineamientos del comedor corporativo.', region: 'Muévete con Confianza', x: 50, z: 75, baseY: 2.0, type: 'camp' },
-  { id: 8, name: 'Tarjeta Cosmos', desc: 'Paseo de la Ribera: Beneficios, convenios comerciales, descuentos y privilegios exclusivos de la Tarjeta Cosmos.', region: 'Muévete con Confianza', x: 95, z: -55, baseY: 2.0, type: 'vault' },
-  { id: 9, name: 'Cultura & Comunicación Interna', desc: 'Canales oficiales de comunicación, valores compartidos y cómo nos mantenemos conectados.', region: 'Muévete con Confianza', x: 165, z: -115, baseY: 3.5, type: 'culture' },
-  { id: 10, name: 'E-Learning & Academia', desc: 'Plataforma digital de aprendizaje continuo, capacitaciones de inicio y ruta de formación profesional.', region: 'Muévete con Confianza', x: 235, z: -125, baseY: 5.0, type: 'archive' },
-  // Bloque: Tu Equipo y Procesos (Estaciones 11 a 13)
-  { id: 11, name: 'Tu Inicio en Orden: Gestor Documental', desc: 'Gestor documental corporativo, resguardo de archivos y procesos esenciales del área.', region: 'Gestión & Procesos', x: 300, z: -40, baseY: 8.5, type: 'docmanager' },
-  { id: 12, name: 'Tu Equipo te Estaba Esperando', desc: 'Recepción por tu líder y compañeros en el área: propósito, actividades, logros, retos y sentido de tu incorporación.', region: 'Comunidad Bradesco', x: 365, z: 50, baseY: 12.5, type: 'plaza' },
-  { id: 13, name: 'Tu Historia Continúa: Almuerzo en Equipo', desc: 'Cierre del bloque compartido, resolución de dudas y almuerzo de integración con tu equipo.', region: 'Comunidad Bradesco', x: 425, z: 85, baseY: 17.0, type: 'garden' },
-  // Bloque: Normativa, Calidad y Cierre (Estaciones 14 a 17)
-  { id: 14, name: 'Voz del Cliente: NPS', desc: 'Metodología, escala y aplicación de la encuesta NPS para medir lealtad y calidad de servicio.', region: 'Excelencia en Servicio', x: 485, z: 10, baseY: 22.0, type: 'nps' },
-  { id: 15, name: 'Pilares Normativos & Código de Ética', desc: 'Santuario de Alta Montaña: Código de ética y conducta, directrices de vestimenta, PLD y gestión de riesgos.', region: 'Integridad & Cumplimiento', x: 535, z: -65, baseY: 27.5, type: 'ethics' },
-  { id: 16, name: 'Representación & Sindicato', desc: 'Información institucional sobre representación sindical, derechos y acompañamiento laboral.', region: 'Integridad & Cumplimiento', x: 580, z: 25, baseY: 33.0, type: 'union' },
-  { id: 17, name: 'Cuéntanos tu Historia: Tu Huella', desc: 'Gran Bastión de la Cumbre: Sesión de cierre, fotografía, ficha de ingreso, constancias de inducción y graduación.', region: 'Bastión de Cierre', x: 625, z: 115, baseY: 39.0, type: 'castle' }
+  { id: 0, name: 'Equipa a tu personaje', desc: 'Recepción del personal interno, orientación inicial y entrega del equipo preparado con anticipación.', region: 'Las puertas del reino', schedule: '8:45–9:05', x: -395, z: 105, baseY: 1.0, type: 'welcome', hidden: true },
+  { id: 1, name: 'Equipa a tu personaje', desc: 'Recepción del personal interno, orientación inicial y entrega del equipo preparado con anticipación.', region: 'Las puertas del reino', schedule: '8:45–9:05', x: -395, z: 105, baseY: 1.0, type: 'welcome' },
+  { id: 2, name: 'Consigue tu primer equipamiento', desc: 'Recepción de becarios, orientación inicial y entrega del equipo preparado con anticipación.', region: 'La aldea de los aprendices', schedule: '9:05–9:45', x: -340, z: 25, baseY: 1.8, type: 'apprentice' },
+  { id: 3, name: 'Firma el pergamino', desc: 'Firma del contrato y explicación de los trámites administrativos, la nómina y los beneficios del contrato.', region: 'La cámara de los pactos', schedule: '9:05–9:45', x: -285, z: -50, baseY: 2.8, type: 'sanctuary' },
+  { id: 4, name: 'Descubre el origen del reino', desc: 'Breve historia de Bradescard, bienvenida y presentaciones. El grupo comparte qué le entusiasma y revisa la agenda del día.', region: 'El salón de las leyendas', schedule: '9:45–10:05', x: -220, z: -115, baseY: 4.5, type: 'history' },
+  { id: 5, name: 'Desbloquea el mapa', desc: 'Humand y recorrido por las instalaciones y el comedor.', region: 'La ciudadela', schedule: '10:05–11:00', x: -150, z: -15, baseY: 1.5, type: 'citadel' },
+  { id: 6, name: 'Guarda tu progreso', desc: 'Pausa', region: 'La hoguera', schedule: '11:00–11:10', x: -90, z: 65, baseY: 3.5, type: 'campfire' },
+  { id: 7, name: 'Activa tu escudo', desc: 'Protección Civil, gestión documental, factores de riesgo psicosocial y código de vestimenta.', region: 'El bastión de la protección', schedule: '11:10–11:35', x: -25, z: 125, baseY: 5.0, type: 'safety' },
+  { id: 8, name: 'Recarga tu vida', desc: 'Tarjeta Cosmos y Beneficios+.', region: 'La tienda de pociones', schedule: '11:35–12:00', x: 50, z: 75, baseY: 2.0, type: 'potions' },
+  { id: 9, name: 'Descubre el emblema del reino', desc: 'Talento y Cultura', region: 'El corazón del reino', schedule: '12:00–12:10', x: 95, z: -55, baseY: 2.0, type: 'culture' },
+  { id: 10, name: 'Conoce a tu clan', desc: 'El líder y los compañeros dan la bienvenida y explican el propósito del área, sus actividades, logros, retos y la función de quien se integra.', region: 'La casa del gremio', schedule: '12:10–12:45', x: 165, z: -115, baseY: 3.5, type: 'guild' },
+  { id: 11, name: 'Recupera tu energía', desc: 'Comida', region: 'La taberna', schedule: '13:00–14:10', x: 235, z: -125, baseY: 5.0, type: 'tavern' },
+  { id: 12, name: 'Forma tu alianza', desc: 'Dinámica grupal', region: 'La arena de desafíos', schedule: '14:15–14:30', x: 300, z: -40, baseY: 8.5, type: 'arena' },
+  { id: 13, name: 'Protege el reino', desc: 'Equipos AUTONO. Ética, fraude y riesgos.', region: 'La torre de vigilancia', schedule: '14:30–15:00', x: 365, z: 50, baseY: 12.5, type: 'watchtower' },
+  { id: 14, name: 'Desbloquea habilidades', desc: 'Capacitación', region: 'La academia de sabios', schedule: '15:00–15:20', x: 425, z: 85, baseY: 17.0, type: 'archive' },
+  { id: 15, name: 'Descubre la voz del cliente', desc: 'Introducción al NPS', region: 'El oráculo de las voces', schedule: '15:20–15:35', x: 485, z: 10, baseY: 22.0, type: 'nps' },
+  { id: 16, name: 'Conoce a tus representantes', desc: 'Sindicato', region: 'El consejo de los aliados', schedule: '15:35–15:50', x: 535, z: -65, baseY: 27.5, type: 'union' },
+  { id: 17, name: 'Desbloquea tu ruta', desc: 'Ruta 90', region: 'El sendero de los 90 días', schedule: '15:50–16:30', x: 580, z: 25, baseY: 33.0, type: 'ruta90' },
+  { id: 18, name: '¡Nivel completado!', desc: 'Dinámica de cierre', region: 'El portal de la victoria', schedule: '16:30–16:40', x: 625, z: 115, baseY: 39.0, type: 'castle' }
 ];
 
 const MAX_MISSION = SEED.length - 1;
 
 // ── State Management ─────────────────────────────────────────────────────────
-const KEY = 'nextGenOnboardingDay.v277_expanded';
+const KEY = 'nextGenOnboardingDay.v310_reino18';
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+try {
+  const rawCurrent = localStorage.getItem(KEY);
+  if (rawCurrent) {
+    saved = JSON.parse(rawCurrent);
+  } else {
+    // Migrar unicamente los personajes guardados de la version previa, manteniendo el nuevo catalogo de 18 estaciones
+    const legacy = JSON.parse(localStorage.getItem('nextGenOnboardingDay.v277_expanded') || '{}');
+    if (Array.isArray(legacy.players) && legacy.players.length > 0) {
+      saved = { players: legacy.players };
+    }
+  }
+} catch {}
 let missions = structuredClone(SEED);
 if (Array.isArray(saved.missions) && saved.missions.length === SEED.length) {
   saved.missions.forEach((m, idx) => {
@@ -711,11 +720,11 @@ scene.fog = new THREE.FogExp2(0x8eb9c0, 0.0045);
 
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 3000);
 window.camera = camera;
-const isLowEnd = (navigator.hardwareConcurrency || 4) <= 4;
+const isLowEnd = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
 const renderer = new THREE.WebGLRenderer({ canvas: $('game'), antialias: !isLowEnd, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, isLowEnd ? 1 : 1.25));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = isLowEnd ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.02;
@@ -736,8 +745,9 @@ scene.add(hemisphere);
 
 const sun = new THREE.DirectionalLight(0xfff5e4, 2.4);
 sun.castShadow = true;
-sun.shadow.mapSize.width = 2048;
-sun.shadow.mapSize.height = 2048;
+const shadowRes = isLowEnd ? 1024 : 2048;
+sun.shadow.mapSize.width = shadowRes;
+sun.shadow.mapSize.height = shadowRes;
 sun.shadow.camera.near = 10;
 sun.shadow.camera.far = 700;
 const dShadow = 95;
@@ -811,43 +821,45 @@ function updateSky(elevation = 38, azimuth = -152) {
 }
 updateSky();
 
-// ── Rustic Organic Trail Waypoints (Continuous Smooth Expanded Expedition Road) ───────────
+// ── Rustic Organic Trail Waypoints (Continuous Smooth 18-Station Kingdom Road) ───────────
 const roadWaypoints = [
-  new THREE.Vector3(-360, 0, 60),   // St 1: Recepción & Kit (Elev 1.0)
-  new THREE.Vector3(-325, 0, 10),
-  new THREE.Vector3(-290, 0, -40),  // St 2: Pacto & Beneficios (Elev 2.5)
-  new THREE.Vector3(-255, 0, -85),
-  new THREE.Vector3(-225, 0, -115), // St 3: Hoy Comienza tu Historia (Elev 4.5)
+  new THREE.Vector3(-395, 0, 105),  // St 1: Equipa a tu personaje · Las puertas del reino (Elev 1.0)
+  new THREE.Vector3(-368, 0, 65),
+  new THREE.Vector3(-340, 0, 25),   // St 2: Consigue tu primer equipamiento · La aldea de los aprendices (Elev 1.8)
+  new THREE.Vector3(-312, 0, -12),
+  new THREE.Vector3(-285, 0, -50),  // St 3: Firma el pergamino · La cámara de los pactos (Elev 2.8)
+  new THREE.Vector3(-252, 0, -85),
+  new THREE.Vector3(-220, 0, -115), // St 4: Descubre el origen del reino · El salón de las leyendas (Elev 4.5)
   new THREE.Vector3(-185, 0, -65),
   new THREE.Vector3(-155, 0, -35),  // Bridge 1 crossing
-  new THREE.Vector3(-150, 0, -15),  // St 4: Conoce de qué Formas Parte (Elev 1.5)
+  new THREE.Vector3(-150, 0, -15),  // St 5: Desbloquea el mapa · La ciudadela (Elev 1.5)
   new THREE.Vector3(-120, 0, 25),
-  new THREE.Vector3(-90, 0, 65),    // St 5: Nos Cuidamos, Cuidamos la Confianza (Elev 3.5)
+  new THREE.Vector3(-90, 0, 65),    // St 6: Guarda tu progreso · La hoguera (Elev 3.5)
   new THREE.Vector3(-55, 0, 100),
-  new THREE.Vector3(-25, 0, 125),   // St 6: Pausa de Recarga (Oasis, Elev 5.0)
+  new THREE.Vector3(-25, 0, 125),   // St 7: Activa tu escudo · El bastión de la protección (Elev 5.0)
   new THREE.Vector3(15, 0, 105),
-  new THREE.Vector3(50, 0, 75),     // St 7: Humand & Comedor (Elev 2.0)
+  new THREE.Vector3(50, 0, 75),     // St 8: Recarga tu vida · La tienda de pociones (Elev 2.0)
   new THREE.Vector3(75, 0, 5),      // Bridge 2 crossing
   new THREE.Vector3(88, 0, -25),    // Promenade approach
-  new THREE.Vector3(95, 0, -55),    // St 8: Tarjeta Cosmos (Waterfront Market Promenade, Elev 2.0)
+  new THREE.Vector3(95, 0, -55),    // St 9: Descubre el emblema del reino · El corazón del reino (Lakeside, Elev 2.0)
   new THREE.Vector3(130, 0, -85),   // Scenic lakeside road
-  new THREE.Vector3(165, 0, -115),  // St 9: Cultura & Comunicación (Elev 3.5)
+  new THREE.Vector3(165, 0, -115),  // St 10: Conoce a tu clan · La casa del gremio (Elev 3.5)
   new THREE.Vector3(200, 0, -125),
-  new THREE.Vector3(235, 0, -125),  // St 10: E-Learning & Academia (Elev 5.0)
+  new THREE.Vector3(235, 0, -125),  // St 11: Recupera tu energía · La taberna (Elev 5.0)
   new THREE.Vector3(270, 0, -85),
-  new THREE.Vector3(300, 0, -40),   // St 11: Gestor Documental (Elev 8.5)
+  new THREE.Vector3(300, 0, -40),   // St 12: Forma tu alianza · La arena de desafíos (Elev 8.5)
   new THREE.Vector3(335, 0, 10),
-  new THREE.Vector3(365, 0, 50),    // St 12: Tu Equipo te Estaba Esperando (Elev 12.5)
+  new THREE.Vector3(365, 0, 50),    // St 13: Protege el reino · La torre de vigilancia (Elev 12.5)
   new THREE.Vector3(395, 0, 75),
-  new THREE.Vector3(425, 0, 85),    // St 13: Tu Historia Continúa: Almuerzo (Elev 17.0)
+  new THREE.Vector3(425, 0, 85),    // St 14: Desbloquea habilidades · La academia de sabios (Elev 17.0)
   new THREE.Vector3(455, 0, 50),
-  new THREE.Vector3(485, 0, 10),    // St 14: Voz del Cliente: NPS (Elev 22.0)
+  new THREE.Vector3(485, 0, 10),    // St 15: Descubre la voz del cliente · El oráculo de las voces (Elev 22.0)
   new THREE.Vector3(510, 0, -30),
-  new THREE.Vector3(535, 0, -65),   // St 15: Pilares Normativos (Elev 27.5)
+  new THREE.Vector3(535, 0, -65),   // St 16: Conoce a tus representantes · El consejo de los aliados (Elev 27.5)
   new THREE.Vector3(560, 0, -20),
-  new THREE.Vector3(580, 0, 25),    // St 16: Representación & Sindicato (Elev 33.0)
+  new THREE.Vector3(580, 0, 25),    // St 17: Desbloquea tu ruta · El sendero de los 90 días (Elev 33.0)
   new THREE.Vector3(605, 0, 75),
-  new THREE.Vector3(625, 0, 115)    // St 17: Cuéntanos tu Historia: Tu Huella (Bastion Summit, Elev 39.0)
+  new THREE.Vector3(625, 0, 115)    // St 18: ¡Nivel completado! · El portal de la victoria (Summit, Elev 39.0)
 ];
 
 const roadCurve = new THREE.CatmullRomCurve3(roadWaypoints, false, 'catmullrom', 0.20);
@@ -1047,20 +1059,21 @@ cobbleTile.repeat.set(44, 28);
 
 // ── Procedural Trail & Courtyard Splat Texture (Shader-Painted Roads) ──────
 function createTrailSplatTexture() {
+  const SPLAT_SIZE = 1024;
   const c = document.createElement('canvas');
-  c.width = 2048;
-  c.height = 2048;
+  c.width = SPLAT_SIZE;
+  c.height = SPLAT_SIZE;
   const ctx = c.getContext('2d');
 
   ctx.fillStyle = '#000000';
-  ctx.fillRect(0, 0, 2048, 2048);
+  ctx.fillRect(0, 0, SPLAT_SIZE, SPLAT_SIZE);
 
   const toCanvas = (wx, wz) => [
-    ((wx + 450) / 1150) * 2048,
-    ((wz + 240) / 480) * 2048
+    ((wx + 450) / 1150) * SPLAT_SIZE,
+    ((wz + 240) / 480) * SPLAT_SIZE
   ];
 
-  const pts = roadCurve.getSpacedPoints(600);
+  const pts = roadCurve.getSpacedPoints(420);
 
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -1090,8 +1103,8 @@ function createTrailSplatTexture() {
     return a;
   };
 
-  // 1. Soft outer transition fringe (width 14, ~4.6m envelope)
-  ctx.lineWidth = 14;
+  // 1. Soft outer transition fringe (~4.6m envelope)
+  ctx.lineWidth = 7;
   for (let i = 0; i < pts.length - 1; i++) {
     const pt = pts[i];
     const nextPt = pts[i + 1];
@@ -1106,8 +1119,8 @@ function createTrailSplatTexture() {
     ctx.stroke();
   }
 
-  // 2. Solid cozy core path (width 9, ~3.0m clear trodden path)
-  ctx.lineWidth = 9;
+  // 2. Solid cozy core path (~3.0m clear trodden path)
+  ctx.lineWidth = 4.5;
   for (let i = 0; i < pts.length - 1; i++) {
     const pt = pts[i];
     const nextPt = pts[i + 1];
@@ -1179,8 +1192,8 @@ terrainMat.onBeforeCompile = shader => {
     uniform sampler2D uDirt;
     uniform sampler2D uCobble;
     uniform sampler2D uTrailSplat;
-    uniform vec2 uStations[18];
-    uniform float uStationRadii[18];`
+    uniform vec2 uStations[19];
+    uniform float uStationRadii[19];`
   ).replace(
     '#include <map_fragment>',
     `
@@ -1250,9 +1263,9 @@ terrainMat.onBeforeCompile = shader => {
     float riverSand = (vWorldPos.x > -155.0 && vWorldPos.x < 85.0 && vWorldPos.y < 0.2) ? smoothstep(0.2, -1.2, vWorldPos.y) : 0.0;
     float sandWeight = clamp((lakeWaterEdge * 0.75 + riverSand) * (1.0 - rockWeight * 0.8), 0.0, 1.0);
 
-    // 3. Station Courtyard Plazas: Clean, elegant, noble medieval cobblestone foundation (18 Stations)
+    // 3. Station Courtyard Plazas: Clean, elegant, noble medieval cobblestone foundation (19 entries: 0 + 18 Stations)
     float stationBlend = 0.0;
-    for (int i = 0; i < 18; i++) {
+    for (int i = 0; i < 19; i++) {
       float dSt = length(vWorldPos.xz - uStations[i]);
       float r = uStationRadii[i];
       float w = smoothstep(r, r - 2.0, dSt);
@@ -1299,7 +1312,7 @@ terrainMat.onBeforeCompile = shader => {
 
 // ── 100% Solid Continuous Vast 3D Terrain Plane (Zero Edges, 2600m x 1800m) ──
 const tWidth = 2600, tDepth = 1800;
-const terrainGeo = new THREE.PlaneGeometry(tWidth, tDepth, 240, 160);
+const terrainGeo = new THREE.PlaneGeometry(tWidth, tDepth, isLowEnd ? 160 : 200, isLowEnd ? 110 : 136);
 const posAttr = terrainGeo.attributes.position;
 const centerX = 118, centerZ = 10;
 for (let i = 0; i < posAttr.count; i++) {
@@ -1422,25 +1435,26 @@ function createRusticTrailDetails() {
     const postMat = new THREE.MeshStandardMaterial({ color: 0x3d281a, roughness: 0.95, metalness: 0.0 });
 
     const plankCount = Math.floor(length / 0.45);
+    const plankGeo = new THREE.BoxGeometry(3.6, 0.18, 0.40);
     for (let p = 0; p < plankCount; p++) {
       const pOffset = -length * 0.5 + p * 0.45;
-      const plank = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.18, 0.40), woodMat);
+      const plank = new THREE.Mesh(plankGeo, woodMat);
       const arch = Math.sin((p / (plankCount - 1)) * Math.PI) * 0.55;
       plank.position.set(0, arch + 0.18, pOffset);
-      plank.castShadow = true;
       plank.receiveShadow = true;
       bridgeGroup.add(plank);
     }
 
+    const railGeo = new THREE.BoxGeometry(0.14, 0.16, length);
+    const postGeo = new THREE.CylinderGeometry(0.09, 0.10, 1.25, 8);
     for (const sideX of [-1.75, 1.75]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, length), woodMat);
+      const rail = new THREE.Mesh(railGeo, woodMat);
       rail.position.set(sideX, 1.05, 0);
       bridgeGroup.add(rail);
 
       for (let p = -length * 0.5; p <= length * 0.5; p += 2.6) {
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 1.25, 8), postMat);
+        const post = new THREE.Mesh(postGeo, postMat);
         post.position.set(sideX, 0.52, p);
-        post.castShadow = true;
         bridgeGroup.add(post);
       }
     }
@@ -1459,33 +1473,34 @@ function createRusticTrailDetails() {
   const stonePlinthMat = new THREE.MeshStandardMaterial({ color: 0x6e685f, roughness: 0.92 });
   const lampMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xd49b29, emissiveIntensity: 2.5, roughness: 0.3 });
 
+  const plinthGeo = new THREE.CylinderGeometry(0.22, 0.28, 0.32, 7);
+  const gatePostGeo = new THREE.CylinderGeometry(0.10, 0.12, 2.3, 8);
+  const gateArmGeo = new THREE.BoxGeometry(0.09, 0.09, 0.45);
+  const gateLanternGeo = new THREE.OctahedronGeometry(0.18, 0);
+
   function spawnThresholdGatepost(wx, wz, facingDir) {
     const postGroup = new THREE.Group();
     const wy = getTerrainY(wx, wz);
 
     // Carved rustic stone plinth
-    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.32, 7), stonePlinthMat);
+    const plinth = new THREE.Mesh(plinthGeo, stonePlinthMat);
     plinth.position.y = 0.16;
     postGroup.add(plinth);
 
     // Squared timber post
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 2.3, 8), woodMat);
+    const post = new THREE.Mesh(gatePostGeo, woodMat);
     post.position.y = 1.25;
     postGroup.add(post);
 
     // Lantern bracket
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.45), woodMat);
+    const arm = new THREE.Mesh(gateArmGeo, woodMat);
     arm.position.set(0, 2.2, 0.20);
     postGroup.add(arm);
 
-    // Warm lantern
-    const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), lampMat);
+    // Warm emissive lantern (sin PointLight para evitar ~96 luces dinamicas en el shader)
+    const lantern = new THREE.Mesh(gateLanternGeo, lampMat);
     lantern.position.set(0, 2.0, 0.38);
     postGroup.add(lantern);
-
-    const warmLight = new THREE.PointLight(0xffb84d, 1.2, 7.5);
-    warmLight.position.set(0, 2.0, 0.38);
-    postGroup.add(warmLight);
 
     postGroup.position.set(wx, wy, wz);
     postGroup.rotation.y = Math.atan2(facingDir.x, facingDir.z);
@@ -1494,6 +1509,7 @@ function createRusticTrailDetails() {
 
   // Frame the road entrance and exit at each station threshold
   missions.forEach(st => {
+    if (st.hidden) return;
     let closestIdx = 0, minD = Infinity;
     for (let i = 0; i < points.length; i++) {
       const d = Math.hypot(points[i].x - st.x, points[i].z - st.z);
@@ -1558,24 +1574,24 @@ function createRusticTrailDetails() {
     post.position.y = 1.20;
     sg.add(post);
 
-    // Carved Arrow Signboard
+    // Carved Arrow Signboard (256x64 ligero mostrando el nombre de la region/mundo)
     const signCanvas = document.createElement('canvas');
-    signCanvas.width = 512;
-    signCanvas.height = 128;
+    signCanvas.width = 256;
+    signCanvas.height = 64;
     const sCtx = signCanvas.getContext('2d');
     sCtx.fillStyle = '#422817';
-    sCtx.fillRect(0, 0, 512, 128);
+    sCtx.fillRect(0, 0, 256, 64);
     sCtx.strokeStyle = '#27170c';
-    sCtx.lineWidth = 6;
-    sCtx.strokeRect(3, 3, 506, 122);
+    sCtx.lineWidth = 4;
+    sCtx.strokeRect(2, 2, 252, 60);
     // Gold lettering
     sCtx.fillStyle = '#ffd166';
-    sCtx.font = 'bold 42px sans-serif';
+    sCtx.font = 'bold 18px sans-serif';
     sCtx.textAlign = 'center';
     sCtx.textBaseline = 'middle';
-    const shortTitle = targetMission.name.split(' ')[0];
-    const label = `M${String(targetMission.id).padStart(2, '0')}: ${shortTitle} ➔`;
-    sCtx.fillText(label, 256, 64);
+    const shortLabel = (targetMission.region || targetMission.name || '').slice(0, 22);
+    const label = `${String(targetMission.id).padStart(2, '0')} · ${shortLabel} →`;
+    sCtx.fillText(label, 128, 32, 236);
 
     const signTex = new THREE.CanvasTexture(signCanvas);
     signTex.colorSpace = THREE.SRGBColorSpace;
@@ -1585,7 +1601,7 @@ function createRusticTrailDetails() {
     board.position.set(0.42, 1.82, 0);
     sg.add(board);
 
-    // Small hanging lantern
+    // Small hanging lantern (emissive, sin PointLight)
     const arm = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.06, 0.06), woodMat);
     arm.position.set(-0.20, 2.05, 0);
     sg.add(arm);
@@ -1593,10 +1609,6 @@ function createRusticTrailDetails() {
     const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), lampMat);
     lantern.position.set(-0.35, 1.90, 0);
     sg.add(lantern);
-
-    const signLight = new THREE.PointLight(0xffb84d, 0.9, 6.0);
-    signLight.position.set(-0.35, 1.90, 0);
-    sg.add(signLight);
 
     sg.position.set(p.x, wy, p.z);
     sg.rotation.y = Math.atan2(dir.x, dir.z);
@@ -1606,6 +1618,7 @@ function createRusticTrailDetails() {
   for (let m = 0; m < missions.length - 1; m++) {
     const cur = missions[m];
     const nxt = missions[m + 1];
+    if (cur.hidden) continue;
 
     let curIdx = 0, nxtIdx = 0, minD1 = Infinity, minD2 = Infinity;
     for (let k = 0; k < points.length; k++) {
@@ -1716,10 +1729,6 @@ function createRusticTrailDetails() {
     waysideLantern.position.set(-1.15, 0.52, -0.15);
     vg.add(waysideLantern);
 
-    const softGlow = new THREE.PointLight(0xffb040, 0.9, 6.0);
-    softGlow.position.set(-1.15, 0.52, -0.15);
-    vg.add(softGlow);
-
     vg.position.set(wx, wy, wz);
     vg.rotation.y = Math.atan2(facingDir.x, facingDir.z);
     scene.add(vg);
@@ -1734,18 +1743,15 @@ createRusticTrailDetails();
 // ── Water, Motes & Atmosphere ────────────────────────────────────────────────
 const anim = { water: [], poi: [], players: [], clouds: [], motes: null, streamer: null };
 {
-  const wGeo = new THREE.PlaneGeometry(130, 85, 40, 30);
+  const wGeo = new THREE.PlaneGeometry(130, 85, 28, 20);
   wGeo.rotateX(-Math.PI / 2);
-  const waterMat = new THREE.MeshPhysicalMaterial({
+  // MeshStandardMaterial sin transmission evita el doble render completo de toda la escena cada frame
+  const waterMat = new THREE.MeshStandardMaterial({
     color: 0x16708a,
-    roughness: 0.06,
-    metalness: 0.04,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.06,
+    roughness: 0.12,
+    metalness: 0.16,
     transparent: true,
-    opacity: 0.90,
-    transmission: 0.35,
-    ior: 1.333
+    opacity: 0.85
   });
   waterMat.onBeforeCompile = shader => {
     shader.uniforms.uTime = { value: 0 };
@@ -2359,24 +2365,25 @@ function setJourneyCopy(msg) {
 // ── Cinematic Camera Shots ───────────────────────────────────────────────────
 let travel = null;
 const SHOTS = {
-  0: { o: [3.8, 4.2, 11.8], h: 2.2, lz: -2.0 },   // Lobby de Expedición
-  1: { o: [3.8, 4.2, 11.8], h: 2.2, lz: -2.0 },   // Arsenal y Equipos
-  2: { o: [4.0, 4.4, 12.0], h: 2.4, lz: -2.2 },   // Firma de Contrato
-  3: { o: [3.6, 4.2, 12.4], h: 2.5, lz: -2.2 },   // Hoy Comienza tu Historia
-  4: { o: [4.0, 4.5, 12.5], h: 2.5, lz: -2.2 },   // Conoce de qué Formas Parte
-  5: { o: [4.2, 5.0, 13.5], h: 2.8, lz: -1.5 },   // Nos Cuidamos, Cuidamos la Confianza
-  6: { o: [3.8, 4.4, 12.2], h: 2.4, lz: -2.0 },   // Pausa de Recarga
-  7: { o: [4.0, 4.5, 12.4], h: 2.4, lz: -2.0 },   // Humand y Comedor
-  8: { o: [-4.2, 4.4, 12.5], h: 2.4, lz: -1.8, lx: 0.5 }, // Tarjeta Cosmos: Vista abierta al mercado y lago
-  9: { o: [4.0, 4.4, 12.2], h: 2.4, lz: -2.0 },   // Cultura y Comunicación
-  10: { o: [3.8, 4.2, 12.0], h: 2.3, lz: -2.0 },  // E-Learning & Academia
-  11: { o: [4.0, 4.5, 12.2], h: 2.4, lz: -2.0 },  // Gestor Documental
-  12: { o: [4.0, 4.5, 12.4], h: 2.4, lz: -2.0 },  // Tu Equipo te Estaba Esperando
-  13: { o: [3.8, 4.4, 12.2], h: 2.4, lz: -2.0 },  // Tu Historia Continúa: Almuerzo
-  14: { o: [4.0, 4.4, 12.2], h: 2.4, lz: -2.0 },  // Voz del Cliente: NPS
-  15: { o: [4.2, 4.8, 12.8], h: 2.6, lz: -2.0 },  // Pilares Normativos
-  16: { o: [4.0, 4.6, 12.5], h: 2.5, lz: -2.0 },  // Representación & Sindicato
-  17: { o: [5.5, 7.5, 16.5], h: 4.2, lz: -1.0 }  // Bastión Real: Cierre & Graduación
+  0: { o: [3.8, 4.2, 11.8], h: 2.2, lz: -2.0 },   // Las puertas del reino
+  1: { o: [3.8, 4.2, 11.8], h: 2.2, lz: -2.0 },   // Equipa a tu personaje
+  2: { o: [4.0, 4.4, 12.2], h: 2.3, lz: -2.0 },   // Consigue tu primer equipamiento
+  3: { o: [4.0, 4.4, 12.0], h: 2.4, lz: -2.2 },   // Firma el pergamino
+  4: { o: [4.0, 4.5, 12.6], h: 2.5, lz: -2.2 },   // Descubre el origen del reino
+  5: { o: [4.0, 4.6, 12.8], h: 2.6, lz: -2.0 },   // Desbloquea el mapa
+  6: { o: [3.8, 4.4, 12.2], h: 2.4, lz: -2.0 },   // Guarda tu progreso
+  7: { o: [4.2, 5.0, 13.5], h: 2.8, lz: -1.5 },   // Activa tu escudo
+  8: { o: [4.0, 4.5, 12.4], h: 2.4, lz: -2.0 },   // Recarga tu vida
+  9: { o: [-4.2, 4.6, 12.8], h: 2.6, lz: -1.8, lx: 0.5 }, // Descubre el emblema del reino (frente al lago)
+  10: { o: [4.0, 4.5, 12.4], h: 2.4, lz: -2.0 },  // Conoce a tu clan
+  11: { o: [3.8, 4.4, 12.2], h: 2.4, lz: -2.0 },  // Recupera tu energía
+  12: { o: [4.2, 4.8, 12.8], h: 2.6, lz: -2.0 },  // Forma tu alianza
+  13: { o: [4.2, 5.0, 13.2], h: 2.8, lz: -2.0 },  // Protege el reino
+  14: { o: [3.8, 4.2, 12.0], h: 2.3, lz: -2.0 },  // Desbloquea habilidades
+  15: { o: [4.0, 4.6, 12.5], h: 2.5, lz: -2.0 },  // Descubre la voz del cliente
+  16: { o: [4.0, 4.6, 12.5], h: 2.5, lz: -2.0 },  // Conoce a tus representantes
+  17: { o: [4.2, 4.8, 13.0], h: 2.6, lz: -2.0 },  // Desbloquea tu ruta
+  18: { o: [5.5, 7.5, 16.5], h: 4.2, lz: -1.0 }   // ¡Nivel completado! · El portal de la victoria
 };
 
 function cameraPose(q) {
@@ -2553,6 +2560,7 @@ function updateSkyMissionTitle(camX, camZ) {
   let closestMission = null;
   let minDist = 99999;
   for (const m of missions) {
+    if (m.hidden) continue;
     const d = Math.hypot(camX - m.x, camZ - m.z);
     if (d < minDist) {
       minDist = d;
@@ -2797,16 +2805,16 @@ function getOverview3DHomePose() {
   const h = (stage && stage.clientHeight) ? stage.clientHeight : window.innerHeight;
   const aspect = Math.max(0.75, w / (h || 1));
   const tanHalfFov = Math.tan(THREE.MathUtils.degToRad((camera ? camera.fov : 38) * 0.5));
-  // Route extends x: -360 to +625 (985m), z: -125 to +125 (250m)
-  const reqWidth = 1420; // 985m route + 435m wide margin framing Stations 16 & 17
-  const reqHeight = 650; // 250m route + top title and HUD breathing space
+  // Route extends x: -395 to +625 (1020m), z: -125 to +125 (250m)
+  const reqWidth = 1480; // 1020m route + wide margin framing Stations 01 through 18
+  const reqHeight = 660; // 250m route + top title and HUD breathing space
   const distW = reqWidth / (2 * tanHalfFov * aspect);
   const distH = reqHeight / (2 * tanHalfFov);
-  const baseDist = Math.max(distW, distH, 920);
+  const baseDist = Math.max(distW, distH, 940);
   const targetDist = baseDist * overviewZoomLevel;
 
   // Vista cenital directamente desde arriba (pitch 87.5°, centrada en la ruta y con paneo/zoom dinámico)
-  const centerX = 150 + overviewPanX;
+  const centerX = 132 + overviewPanX;
   const centerZ = -5 + overviewPanZ; // centrado perfecto liberando espacio para el HUD
   const look = new THREE.Vector3(centerX, 0, centerZ);
   const pos = new THREE.Vector3(centerX, targetDist, centerZ + targetDist * 0.042);
@@ -5536,8 +5544,11 @@ function loop() {
           const twoLineName = String(m.name || '')
             .replace(': ', ':<br>')
             .replace(' & ', ' &<br>')
-            .replace(' Cuidamos la ', '<br>Cuidamos la ')
-            .replace(' te Estaba ', ' te<br>Estaba ');
+            .replace(' primer ', '<br>primer ')
+            .replace(' origen del ', '<br>origen del ')
+            .replace(' emblema del ', '<br>emblema del ')
+            .replace(' voz del ', '<br>voz del ')
+            .replace(' a tus ', '<br>a tus ');
           return `
             <button type="button" class="overview-station-pin ${stateCls}" onclick="window.jumpFromMapToMission(${m.id})" style="left:0;top:0;will-change:transform;" title="Viajar a Misión ${numStr}: ${String(m.name || '').replace(/"/g, '&quot;')}">
               <div class="pin-card">
@@ -5557,7 +5568,8 @@ function loop() {
         const pinEl = checkpointLabelsLayer.children[i];
         if (!pinEl) continue;
         if (m.hidden) { if (pinEl.style.display !== 'none') pinEl.style.display = 'none'; continue; }
-        _projVec.set(m.x, getTerrainY(m.x, m.z) + 6.5, m.z);
+        if (m._groundY === undefined) m._groundY = getTerrainY(m.x, m.z);
+        _projVec.set(m.x, m._groundY + 6.5, m.z);
         _projVec.project(camera);
         const vis = _projVec.z < 1 && Math.abs(_projVec.x) < 1.05 && Math.abs(_projVec.y) < 1.05;
         const nextDisp = vis ? 'inline-flex' : 'none';
@@ -5604,13 +5616,16 @@ function loop() {
     }
   }
 
-  // Rotación interactiva de la brújula de expedición (Opción 5)
-  const compassNeedle = document.querySelector('.compass-needle');
-  if (compassNeedle) {
-    const camDir = new THREE.Vector3();
-    camera.getWorldDirection(camDir);
-    const angle = Math.atan2(camDir.x, camDir.z) * (180 / Math.PI);
-    compassNeedle.style.transform = `rotate(${-angle}deg)`;
+  // Rotación interactiva de la brújula de expedición (cacheada sin crear vectores cada frame)
+  if (!window._compassNeedleEl) window._compassNeedleEl = document.querySelector('.compass-needle');
+  if (!window._compassDirVec) window._compassDirVec = new THREE.Vector3();
+  if (window._compassNeedleEl) {
+    camera.getWorldDirection(window._compassDirVec);
+    const angle = Math.round(Math.atan2(window._compassDirVec.x, window._compassDirVec.z) * (180 / Math.PI) * 2) * 0.5;
+    if (window._lastCompassAngle !== angle) {
+      window._lastCompassAngle = angle;
+      window._compassNeedleEl.style.transform = `rotate(${-angle}deg)`;
+    }
   }
 
   // Update directional sun shadow camera to follow active focus area with cinematic angle
@@ -6511,8 +6526,12 @@ function renderStationAdminList() {
   const listEl = document.getElementById('stationAdminItemsList');
   if (!listEl) return;
   listEl.innerHTML = '';
-  
-  missions.filter(m => !m.hidden).forEach(m => {
+
+  const visibleMissions = missions.filter(m => !m.hidden);
+  const countEl = document.getElementById('stationAdminCount');
+  if (countEl) countEl.textContent = `${visibleMissions.length} estaciones`;
+
+  visibleMissions.forEach(m => {
     const card = document.createElement('div');
     card.className = `station-admin-item-card ${m.id === stationAdminActiveStation ? 'active' : ''}`;
     card.setAttribute('data-id', m.id);
@@ -6574,7 +6593,7 @@ window.stationAdminSaveCurrent = function() {
   renderUI();
 
   // Reset signature of 3D pin layer to immediately re-render map labels
-  const pinLayer = document.getElementById('checkpointLabelsLayer');
+  const pinLayer = document.getElementById('checkpointLabels');
   if (pinLayer) pinLayer.dataset.sig = '';
 
   renderStationAdminList();

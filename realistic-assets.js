@@ -465,20 +465,50 @@ const ASSETS = {
     graduateInGown: './assets/polyfork/graduate-in-gown-c72050.glb',
     trophyCabinet: './assets/polyfork/trophy-cabinet-e963ac.glb',
     cameraGizmo: './assets/polyfork/camera-gizmo-2d038e.glb',
-    noticeboardWallRun: './assets/polyfork/noticeboard-wall-run-1f7ea8.glb'
+    noticeboardWallRun: './assets/polyfork/noticeboard-wall-run-1f7ea8.glb',
+    // Modelos medievales/fantasia adicionales de la libreria local Polyfork para las 18 estaciones
+    openStable: './assets/polyfork/open-stable-dbf2d5.glb',
+    dragonRiderApprentice: './assets/polyfork/dragon-rider-apprentice-dee2cd.glb',
+    horseTetherRail: './assets/polyfork/horse-tether-rail-b26462.glb',
+    marketDrumTower: './assets/polyfork/market-drum-tower-f133f3.glb',
+    wallWatchtower: './assets/polyfork/wall-watchtower-721547.glb',
+    stageAndFreightOffice: './assets/polyfork/stage-and-freight-office-c5a38a.glb',
+    hangingShopSign: './assets/polyfork/hanging-shop-sign-18d2b0.glb',
+    alchemyWorkbench: './assets/polyfork/alchemy-workbench-117b73.glb',
+    bubblingTripodCauldron: './assets/polyfork/bubbling-tripod-cauldron-124e15.glb',
+    tieredBellTower: './assets/polyfork/tiered-bell-tower-e1b706.glb',
+    cathedralStatue: './assets/polyfork/cathedral-statue-36eaad.glb',
+    guardianLionStatue: './assets/polyfork/guardian-lion-statue-5bde18.glb',
+    gardenBirdbath: './assets/polyfork/garden-birdbath-9671de.glb',
+    governorAudienceHall: './assets/polyfork/governor-s-audience-hall-a4d777.glb',
+    carvedRoostDais: './assets/polyfork/carved-roost-dais-546bd9.glb',
+    palisadeFenceSection: './assets/polyfork/palisade-fence-section-471b1b.glb',
+    greatsword: './assets/polyfork/greatsword-a956f3.glb',
+    warHammer: './assets/polyfork/war-hammer-656ffd.glb',
+    pitchTorch: './assets/polyfork/pitch-torch-79d752.glb',
+    divinationOrb: './assets/polyfork/divination-orb-115d77.glb',
+    brokenStoneColumn: './assets/polyfork/broken-stone-column-c91287.glb',
+    brassCandelabra: './assets/polyfork/brass-candelabra-89ab76.glb',
+    stoneWell: './assets/polyfork/stone-well-b2dfcd.glb',
+    liveryStable: './assets/polyfork/livery-stable-c01ee0.glb',
+    stagecoach: './assets/polyfork/stagecoach-94db88.glb',
+    terraceStoneStair: './assets/polyfork/terrace-stone-stair-494ef8.glb',
+    wildHorse: './assets/polyfork/wild-horse-047e93.glb',
+    hiker: './assets/polyfork/hiker-3d1a41.glb',
+    fondaLongTable: './assets/polyfork/fonda-long-table-e4aff2.glb'
   },
   animals: {
-    deer: './assets/stylized/animals/Deer.gltf',
-    stag: './assets/stylized/animals/Stag.gltf',
-    fox: './assets/stylized/animals/Fox.gltf',
-    horse: './assets/stylized/animals/Horse.gltf',
-    wolf: './assets/stylized/animals/Wolf.gltf',
-    alpaca: './assets/stylized/animals/Alpaca.gltf',
+    deer: './assets/polyfork/forest-deer-fe648d.glb',
+    stag: './assets/polyfork/alpine-ibex-base.glb',
+    fox: './assets/polyfork/red-fox-5c3bc0.glb',
+    horse: './assets/polyfork/wild-horse-047e93.glb',
+    wolf: './assets/polyfork/wolf-base.glb',
+    alpaca: './assets/polyfork/goat-base.glb',
     rabbit: './assets/polyfork/forest-rabbit-ea2da0.glb',
     chicken: './assets/polyfork/village-chicken-9ba715.glb',
     sheep: './assets/polyfork/sheep-base.glb',
     goat: './assets/polyfork/goat-base.glb',
-    crow: './assets/polyfork/crow-base.glb',
+    crow: './assets/polyfork/pigeon-base.glb',
     bear: './assets/polyfork/black-bear-adbdc7.glb'
   },
   buildings: {
@@ -503,2262 +533,6 @@ const ASSETS = {
   }
 };
 
-// ── Stylized Props Builders (Campfire, Stepping Stones, Wooden Logs) ──────────
-
-function createCampfire() {
-  const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6e685f, roughness: 0.9 });
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x4e3520, roughness: 0.95 });
-  const emberMat = new THREE.MeshStandardMaterial({ color: 0xff4500, emissive: 0xff2200, emissiveIntensity: 2.5, roughness: 0.3 });
-
-  // Ring of 8 stones
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), stoneMat);
-    stone.position.set(Math.cos(a) * 0.55, 0.08, Math.sin(a) * 0.55);
-    stone.scale.set(1.1, 0.7, 0.9);
-    stone.rotation.y = i;
-    stone.receiveShadow = true;
-    g.add(stone);
-  }
-
-  // Cross logs
-  for (let i = 0; i < 3; i++) {
-    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.7, 6), woodMat);
-    log.rotation.z = Math.PI / 2;
-    log.rotation.y = (i / 3) * Math.PI;
-    log.position.y = 0.06;
-    log.receiveShadow = true;
-    g.add(log);
-  }
-
-  // Glowing center ember
-  const ember = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), emberMat);
-  ember.position.y = 0.12;
-  g.add(ember);
-
-  // Sitting log bench
-  const bench = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 1.6, 7), woodMat);
-  bench.rotation.z = Math.PI / 2;
-  bench.rotation.y = 0.4;
-  bench.position.set(0.2, 0.14, 1.15);
-  bench.castShadow = true;
-  bench.receiveShadow = true;
-  g.add(bench);
-
-  return g;
-}
-
-// ── Procedural Safety, Firefighting & Parking Props ──────────────────────────
-
-function createCarriage({ color = 0x2471a3, roofColor = 0x1b4f72, trimGold = true } = {}) {
-  const g = new THREE.Group();
-
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.8 });
-  const darkWood = new THREE.MeshStandardMaterial({ color: 0x3d2314, roughness: 0.85 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2c3e50, metalness: 0.7, roughness: 0.3 });
-  const cabinMat = new THREE.MeshStandardMaterial({ color, roughness: 0.5 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: roofColor, roughness: 0.4 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf39c12, metalness: 0.8, roughness: 0.2 });
-  const lanternGlow = new THREE.MeshStandardMaterial({ color: 0xfff3cd, emissive: 0xffd54f, emissiveIntensity: 1.8 });
-
-  // 1. Chasis
-  const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 1.8), darkWood);
-  chassis.position.y = 0.42;
-  g.add(chassis);
-
-  [-0.55, 0.55].forEach(z => {
-    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.32, 8), ironMat);
-    axle.rotation.z = Math.PI / 2;
-    axle.position.set(0, 0.38, z);
-    g.add(axle);
-  });
-
-  // Lanza / tiro frontal inclinada hacia el suelo (posición aparcada / desenganchada)
-  const drawbar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 0.5), woodMat);
-  drawbar.rotation.x = 0.22;
-  drawbar.position.set(0, 0.28, 1.12);
-  g.add(drawbar);
-
-  // 2. Ruedas en el plano YZ (orientadas para rodar a lo largo de Z)
-  function createWheel(radius) {
-    const wg = new THREE.Group();
-    // Llanta exterior en el plano YZ
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.026, 8, 20), ironMat);
-    rim.rotation.y = Math.PI / 2;
-    wg.add(rim);
-
-    // Maza con eje transversal a lo largo de X
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 10), woodMat);
-    hub.rotation.z = Math.PI / 2;
-    wg.add(hub);
-
-    // 6 Radios dentro del plano YZ
-    for (let r = 0; r < 3; r++) {
-      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, radius * 2, 6), woodMat);
-      spoke.rotation.x = (r * Math.PI) / 3;
-      wg.add(spoke);
-    }
-    return wg;
-  }
-
-  [-0.60, 0.60].forEach(x => {
-    const wFront = createWheel(0.32);
-    wFront.position.set(x, 0.35, 0.55);
-    wFront.castShadow = true;
-    g.add(wFront);
-
-    const wRear = createWheel(0.38);
-    wRear.position.set(x, 0.38, -0.55);
-    wRear.castShadow = true;
-    g.add(wRear);
-  });
-
-  // 3. Cabina de la Carroza
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.78, 1.2), cabinMat);
-  cabin.position.set(0, 0.88, -0.05);
-  cabin.castShadow = true;
-  g.add(cabin);
-
-  if (trimGold) {
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(0.97, 0.04, 1.22), goldMat);
-    trim.position.set(0, 0.96, -0.05);
-    g.add(trim);
-  }
-
-  // Techo abovedado
-  const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.3, 14, 1, false, 0, Math.PI), roofMat);
-  roof.rotation.z = Math.PI / 2;
-  roof.position.set(0, 1.27, -0.05);
-  roof.castShadow = true;
-  g.add(roof);
-
-  // Ventanillas laterales
-  [-0.49, 0.49].forEach(x => {
-    const win = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.28, 0.35), goldMat);
-    win.position.set(x, 0.95, -0.05);
-    g.add(win);
-  });
-
-  // Asiento del cochero frontal
-  const bench = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.25, 0.35), darkWood);
-  bench.position.set(0, 0.70, 0.68);
-  bench.castShadow = true;
-  g.add(bench);
-
-  // Faroles frontales
-  [-0.50, 0.50].forEach(x => {
-    const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.14, 0.09), goldMat);
-    lantern.position.set(x, 1.0, 0.55);
-    const lightCore = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), lanternGlow);
-    lantern.add(lightCore);
-    g.add(lantern);
-  });
-
-  // Baúl trasero de equipaje
-  const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.28, 0.28), darkWood);
-  trunk.position.set(0, 0.68, -0.76);
-  trunk.castShadow = true;
-  g.add(trunk);
-
-  return g;
-}
-
-function createCarport(width = 5.6, depth = 3.4, height = 2.4) {
-  const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x4a3319, roughness: 0.85 });
-  const beamMat = new THREE.MeshStandardMaterial({ color: 0x3d2712, roughness: 0.9 });
-  const roofTileMat = new THREE.MeshStandardMaterial({ color: 0x1f4e79, roughness: 0.5 }); // azul pizarra
-
-  // Postes verticales
-  const postX = [0.1, width / 2, width - 0.1];
-  const postZ = [-depth / 2 + 0.1, depth / 2 - 0.1];
-
-  postX.forEach(x => {
-    postZ.forEach(z => {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, height, 0.12), woodMat);
-      post.position.set(x, height / 2, z);
-      post.castShadow = true;
-      g.add(post);
-    });
-  });
-
-  // Vigas maestras longitudinales
-  [-depth / 2 + 0.1, depth / 2 - 0.1].forEach(z => {
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(width + 0.2, 0.12, 0.12), beamMat);
-    beam.position.set(width / 2, height, z);
-    beam.castShadow = true;
-    g.add(beam);
-  });
-
-  // Vigas transversales
-  postX.forEach(x => {
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, depth + 0.2), beamMat);
-    beam.position.set(x, height + 0.06, 0);
-    beam.castShadow = true;
-    g.add(beam);
-  });
-
-  // Tejado de tablones inclinados (pergola/carport)
-  for (let s = -depth / 2; s <= depth / 2; s += 0.38) {
-    const slat = new THREE.Mesh(new THREE.BoxGeometry(width + 0.3, 0.035, 0.22), roofTileMat);
-    slat.position.set(width / 2, height + 0.14, s);
-    slat.castShadow = true;
-    g.add(slat);
-  }
-
-  return g;
-}
-
-function createSafetyStationRack() {
-  const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x3d2712, roughness: 0.9 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.3 });
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xecf0f1, roughness: 0.4 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.8, roughness: 0.3 });
-
-  // Panel de soporte de madera
-  const panel = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.05, 0.08), woodMat);
-  panel.position.y = 0.8;
-  panel.castShadow = true;
-  g.add(panel);
-
-  // 2 Postes de fijación
-  [-0.95, 0.95].forEach(x => {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.35, 0.1), woodMat);
-    post.position.set(x, 0.67, 0);
-    g.add(post);
-  });
-
-  // 1. Carretel de manguera contra incendios (izquierda)
-  const reelBox = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.16), redMat);
-  reelBox.position.set(-0.68, 0.85, 0.08);
-  g.add(reelBox);
-  const reel = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 8, 16), whiteMat);
-  reel.position.set(-0.68, 0.85, 0.17);
-  g.add(reel);
-  const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.022, 0.2, 8), brassMat);
-  nozzle.rotation.z = 0.5;
-  nozzle.position.set(-0.6, 0.83, 0.19);
-  g.add(nozzle);
-
-  // 2. Gabinete de Primeros Auxilios con Cruz Roja (centro)
-  const cabCanvas = document.createElement('canvas');
-  cabCanvas.width = 128;
-  cabCanvas.height = 128;
-  const cctx = cabCanvas.getContext('2d');
-  cctx.fillStyle = '#ffffff';
-  cctx.fillRect(0, 0, 128, 128);
-  cctx.fillStyle = '#d32f2f';
-  cctx.fillRect(52, 20, 24, 88);
-  cctx.fillRect(20, 52, 88, 24);
-  const cabTex = new THREE.CanvasTexture(cabCanvas);
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.5, 0.14), [whiteMat, whiteMat, whiteMat, whiteMat, new THREE.MeshBasicMaterial({ map: cabTex }), whiteMat]);
-  cab.position.set(0, 0.85, 0.08);
-  g.add(cab);
-
-  // 3. Extintor montado a la derecha
-  const ext = createFireExtinguisher();
-  ext.scale.set(0.8, 0.8, 0.8);
-  ext.position.set(0.68, 0.5, 0.1);
-  g.add(ext);
-
-  // 4. Camilla de rescate desplegada al frente del panel
-  const stretcherMat = new THREE.MeshStandardMaterial({ color: 0xbdc3c7, metalness: 0.8, roughness: 0.3 });
-  const orangeBed = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.7 });
-  const stg = new THREE.Group();
-  [-0.18, 0.18].forEach(z => {
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.4, 8), stretcherMat);
-    bar.rotation.z = Math.PI / 2;
-    bar.position.z = z;
-    stg.add(bar);
-  });
-  const bed = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.02, 0.34), orangeBed);
-  stg.add(bed);
-  [-0.42, 0.42].forEach(x => {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.22, 8), stretcherMat);
-    leg.position.set(x, -0.11, 0);
-    stg.add(leg);
-  });
-  stg.position.set(0, 0.22, 0.5);
-  g.add(stg);
-
-  return g;
-}
-
-
-function createFireHydrant() {
-  const g = new THREE.Group();
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.3, metalness: 0.4 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.8, roughness: 0.3 });
-
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.1, 12), redMat);
-  base.position.y = 0.05;
-  g.add(base);
-
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.55, 12), redMat);
-  barrel.position.y = 0.35;
-  barrel.castShadow = true;
-  g.add(barrel);
-
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), redMat);
-  dome.position.y = 0.625;
-  g.add(dome);
-
-  const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.06, 5), brassMat);
-  nut.position.y = 0.74;
-  g.add(nut);
-
-  [-1, 1].forEach(dir => {
-    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.1, 8), brassMat);
-    nozzle.rotation.z = Math.PI / 2;
-    nozzle.position.set(dir * 0.14, 0.42, 0);
-    g.add(nozzle);
-  });
-
-  return g;
-}
-
-function createFireHoseCabinet() {
-  const g = new THREE.Group();
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.3 });
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xecf0f1, roughness: 0.5 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.7, roughness: 0.3 });
-
-  const box = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.85, 0.28), redMat);
-  box.position.y = 0.85;
-  box.castShadow = true;
-  g.add(box);
-
-  const windowFrame = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.7, 0.02), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.2 }));
-  windowFrame.position.set(0, 0.85, 0.14);
-  g.add(windowFrame);
-
-  const reel = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 16), whiteMat);
-  reel.position.set(0, 0.85, 0.13);
-  g.add(reel);
-
-  const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.25, 8), brassMat);
-  nozzle.rotation.z = 0.5;
-  nozzle.position.set(0.12, 0.82, 0.15);
-  g.add(nozzle);
-
-  const signCanvas = document.createElement('canvas');
-  signCanvas.width = 256;
-  signCanvas.height = 48;
-  const sctx = signCanvas.getContext('2d');
-  sctx.fillStyle = '#ffffff';
-  sctx.fillRect(0, 0, 256, 48);
-  sctx.fillStyle = '#c0392b';
-  sctx.font = 'bold 22px BradescoSans, sans-serif';
-  sctx.textAlign = 'center';
-  sctx.fillText('INCENDIO / HOSE', 128, 32);
-  const signTex = new THREE.CanvasTexture(signCanvas);
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.12), new THREE.MeshBasicMaterial({ map: signTex }));
-  sign.position.set(0, 1.35, 0.15);
-  g.add(sign);
-
-  return g;
-}
-
-function createFireBucketStand() {
-  const g = new THREE.Group();
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.9 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: 0.4 });
-  const sandMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, roughness: 0.9 });
-
-  [-0.45, 0.45].forEach(x => {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), woodMat);
-    post.position.set(x, 0.55, 0);
-    g.add(post);
-  });
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.07, 0.07), woodMat);
-  bar.position.set(0, 0.95, 0);
-  g.add(bar);
-
-  [-0.25, 0.25].forEach(x => {
-    const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.08, 0.24, 12, 1, true), redMat);
-    bucket.position.set(x, 0.72, 0);
-    g.add(bucket);
-
-    const sand = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), sandMat);
-    sand.rotation.x = -Math.PI / 2;
-    sand.position.set(x, 0.81, 0);
-    g.add(sand);
-  });
-
-  return g;
-}
-
-function createParkingSign() {
-  const g = new THREE.Group();
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x7f8c8d, metalness: 0.6, roughness: 0.4 });
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 12), poleMat);
-  pole.position.y = 1.1;
-  pole.castShadow = true;
-  g.add(pole);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1565c0';
-  ctx.beginPath();
-  ctx.roundRect ? ctx.roundRect(10, 10, 236, 236, 32) : ctx.rect(10, 10, 236, 236);
-  ctx.fill();
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = '#ffffff';
-  ctx.stroke();
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '900 160px BradescoSans, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('P', 128, 128);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  const signMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4 });
-  const signBackMat = new THREE.MeshStandardMaterial({ color: 0xbdc3c7, metalness: 0.5, roughness: 0.5 });
-  const sign = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.03), [signBackMat, signBackMat, signBackMat, signBackMat, signMat, signBackMat]);
-  sign.position.set(0, 1.95, 0.02);
-  sign.castShadow = true;
-  g.add(sign);
-
-  return g;
-}
-
-function createSpeedLimitSign() {
-  const g = new THREE.Group();
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x7f8c8d, metalness: 0.6, roughness: 0.4 });
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 12), poleMat);
-  pole.position.y = 0.95;
-  pole.castShadow = true;
-  g.add(pole);
-
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(128, 128, 120, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.lineWidth = 26;
-  ctx.strokeStyle = '#c0392b';
-  ctx.stroke();
-
-  ctx.fillStyle = '#2c3e50';
-  ctx.font = '900 90px BradescoSans, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('10', 128, 130);
-  ctx.font = 'bold 30px BradescoSans, sans-serif';
-  ctx.fillText('km/h', 128, 175);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  const signMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4 });
-  const signBackMat = new THREE.MeshStandardMaterial({ color: 0xbdc3c7, metalness: 0.5, roughness: 0.5 });
-  const sign = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 24), [signBackMat, signMat, signBackMat]);
-  sign.rotation.x = Math.PI / 2;
-  sign.position.set(0, 1.7, 0.02);
-  sign.castShadow = true;
-  g.add(sign);
-
-  return g;
-}
-
-function createFireExtinguisher() {
-  const g = new THREE.Group();
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xd32f2f, roughness: 0.3, metalness: 0.2 });
-  const blackMat = new THREE.MeshStandardMaterial({ color: 0x212121, roughness: 0.6 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.8, roughness: 0.3 });
-
-  // Placa de soporte roja
-  const backPlate = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.9, 0.04), new THREE.MeshStandardMaterial({ color: 0xc0392b }));
-  backPlate.position.set(0, 0.45, -0.08);
-  g.add(backPlate);
-
-  // Letrero EXTINTOR
-  const signCanvas = document.createElement('canvas');
-  signCanvas.width = 128;
-  signCanvas.height = 40;
-  const sctx = signCanvas.getContext('2d');
-  sctx.fillStyle = '#c0392b';
-  sctx.fillRect(0, 0, 128, 40);
-  sctx.fillStyle = '#ffffff';
-  sctx.font = 'bold 18px BradescoSans, sans-serif';
-  sctx.textAlign = 'center';
-  sctx.fillText('EXTINTOR', 64, 26);
-  const signTex = new THREE.CanvasTexture(signCanvas);
-  const extSign = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.08), new THREE.MeshBasicMaterial({ map: signTex }));
-  extSign.position.set(0, 0.82, -0.05);
-  g.add(extSign);
-
-  // Cilindro rojo
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.45, 16), redMat);
-  body.position.y = 0.35;
-  body.castShadow = true;
-  g.add(body);
-
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), redMat);
-  dome.position.y = 0.575;
-  g.add(dome);
-
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0xf4d03f, roughness: 0.5 }));
-  band.position.y = 0.35;
-  g.add(band);
-
-  const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.06, 8), brassMat);
-  valve.position.y = 0.67;
-  g.add(valve);
-
-  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.02, 0.02), blackMat);
-  handle.position.set(0.03, 0.70, 0);
-  g.add(handle);
-
-  const hose = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 8), blackMat);
-  hose.position.set(0.085, 0.42, 0);
-  g.add(hose);
-
-  return g;
-}
-
-function createParkingBarrier({ isOpen = true } = {}) {
-  const g = new THREE.Group();
-  const baseMat = new THREE.MeshStandardMaterial({ color: 0xf39c12, roughness: 0.4 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x2c3e50, roughness: 0.5 });
-  const pedestal = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.05, 0.32), baseMat);
-  pedestal.position.y = 0.525;
-  pedestal.castShadow = true;
-  g.add(pedestal);
-
-  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.08, 0.35), darkMat);
-  cap.position.y = 1.08;
-  g.add(cap);
-
-  const led = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), new THREE.MeshStandardMaterial({ color: 0x2ecc71, emissive: 0x27ae60, emissiveIntensity: 1.5 }));
-  led.position.set(0, 1.13, 0);
-  g.add(led);
-
-  // Brazo / Pluma levadiza con franjas diagonales rojas y blancas
-  const barrierCanvas = document.createElement('canvas');
-  barrierCanvas.width = 512;
-  barrierCanvas.height = 64;
-  const bctx = barrierCanvas.getContext('2d');
-  bctx.fillStyle = '#ffffff';
-  bctx.fillRect(0, 0, 512, 64);
-  bctx.fillStyle = '#c0392b';
-  for (let x = -64; x < 512; x += 64) {
-    bctx.beginPath();
-    bctx.moveTo(x, 0);
-    bctx.lineTo(x + 32, 0);
-    bctx.lineTo(x + 32 + 64, 64);
-    bctx.lineTo(x + 64, 64);
-    bctx.closePath();
-    bctx.fill();
-  }
-  const barrierTex = new THREE.CanvasTexture(barrierCanvas);
-  const armMat = new THREE.MeshStandardMaterial({ map: barrierTex, roughness: 0.4 });
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.1, 0.04), armMat);
-  if (isOpen) {
-    arm.rotation.z = Math.PI / 4; // Abierta en ángulo hacia arriba
-    arm.position.set(-0.8, 1.7, 0);
-  } else {
-    arm.position.set(-1.2, 0.92, 0);
-  }
-  arm.castShadow = true;
-  g.add(arm);
-
-  return g;
-}
-
-function createTrafficCone() {
-  const g = new THREE.Group();
-  const baseMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.8 });
-  const orangeMat = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.5 });
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
-
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.32), baseMat);
-  base.position.y = 0.015;
-  g.add(base);
-
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.5, 16), orangeMat);
-  cone.position.y = 0.25;
-  cone.castShadow = true;
-  g.add(cone);
-
-  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.12, 16), whiteMat);
-  stripe.position.y = 0.26;
-  g.add(stripe);
-
-  return g;
-}
-
-function createFirstAidStation() {
-  const g = new THREE.Group();
-
-  // Gabinete de Emergencia de Pared (Blanco con Cruz Roja grande)
-  const cabCanvas = document.createElement('canvas');
-  cabCanvas.width = 256;
-  cabCanvas.height = 256;
-  const cctx = cabCanvas.getContext('2d');
-  cctx.fillStyle = '#ffffff';
-  cctx.fillRect(0, 0, 256, 256);
-  cctx.lineWidth = 10;
-  cctx.strokeStyle = '#d32f2f';
-  cctx.strokeRect(8, 8, 240, 240);
-
-  cctx.fillStyle = '#d32f2f';
-  cctx.fillRect(104, 40, 48, 176);
-  cctx.fillRect(40, 104, 176, 48);
-
-  const cabTex = new THREE.CanvasTexture(cabCanvas);
-  const cabMat = new THREE.MeshStandardMaterial({ map: cabTex, roughness: 0.3 });
-  const whiteMetal = new THREE.MeshStandardMaterial({ color: 0xecf0f1, metalness: 0.3, roughness: 0.4 });
-  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.75, 0.22), [whiteMetal, whiteMetal, whiteMetal, whiteMetal, cabMat, whiteMetal]);
-  cabinet.position.set(0, 1.25, 0);
-  cabinet.castShadow = true;
-  g.add(cabinet);
-
-  // Camilla de evacuación / emergencias (Stretcher)
-  const metalFrame = new THREE.MeshStandardMaterial({ color: 0xbdc3c7, metalness: 0.8, roughness: 0.3 });
-  const canvasBed = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.7 });
-
-  const stretcher = new THREE.Group();
-  const bar1 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.8, 8), metalFrame);
-  bar1.rotation.z = Math.PI / 2;
-  bar1.position.z = 0.26;
-  stretcher.add(bar1);
-
-  const bar2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.8, 8), metalFrame);
-  bar2.rotation.z = Math.PI / 2;
-  bar2.position.z = -0.26;
-  stretcher.add(bar2);
-
-  const bed = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.03, 0.48), canvasBed);
-  stretcher.add(bed);
-
-  [-0.5, 0.5].forEach(x => {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 8), metalFrame);
-    leg.position.set(x, -0.2, 0);
-    stretcher.add(leg);
-  });
-
-  stretcher.position.set(0.9, 0.42, 0.4);
-  stretcher.rotation.y = 0.2;
-  stretcher.castShadow = true;
-  g.add(stretcher);
-
-  return g;
-}
-
-function createParkingStalls() {
-  const g = new THREE.Group();
-  const lineMat = new THREE.MeshStandardMaterial({ color: 0xf1c40f, roughness: 0.4 });
-  const curbMat = new THREE.MeshStandardMaterial({ color: 0x2c3e50, roughness: 0.8 });
-  const curbStripeMat = new THREE.MeshStandardMaterial({ color: 0xf1c40f, roughness: 0.4 });
-  const stallWidth = 1.8;
-  const depth = 3.4;
-
-  // 4 líneas perpendiculares amarillas
-  for (let i = 0; i <= 3; i++) {
-    const x = i * stallWidth;
-    const line = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, depth), lineMat);
-    line.position.set(x, 0.015, 0);
-    line.receiveShadow = true;
-    g.add(line);
-  }
-
-  // Línea continua de fondo
-  const backLine = new THREE.Mesh(new THREE.BoxGeometry(3 * stallWidth, 0.025, 0.08), lineMat);
-  backLine.position.set((3 * stallWidth) / 2, 0.015, -depth / 2);
-  backLine.receiveShadow = true;
-  g.add(backLine);
-
-  // Topes de llanta y números de cajón (1, 2, 3)
-  for (let i = 0; i < 3; i++) {
-    const cx = i * stallWidth + stallWidth / 2;
-    const stopper = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.16), curbMat);
-    stopper.position.set(cx, 0.04, -depth / 2 + 0.35);
-    stopper.castShadow = true;
-    g.add(stopper);
-
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.02, 0.17), curbStripeMat);
-    stripe.position.set(cx, 0.065, -depth / 2 + 0.35);
-    g.add(stripe);
-
-    // Número de cajón pintado en el pavimento
-    const numCanvas = document.createElement('canvas');
-    numCanvas.width = 128;
-    numCanvas.height = 128;
-    const nctx = numCanvas.getContext('2d');
-    nctx.fillStyle = '#f1c40f';
-    nctx.font = 'bold 90px BradescoSans, sans-serif';
-    nctx.textAlign = 'center';
-    nctx.textBaseline = 'middle';
-    nctx.fillText(String(i + 1), 64, 64);
-    const numTex = new THREE.CanvasTexture(numCanvas);
-    const numMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), new THREE.MeshBasicMaterial({ map: numTex, transparent: true }));
-    numMesh.rotation.x = -Math.PI / 2;
-    numMesh.position.set(cx, 0.02, 0.6);
-    g.add(numMesh);
-  }
-
-  return g;
-}
-
-function createBikeRack() {
-  const g = new THREE.Group();
-  const metalMat = new THREE.MeshStandardMaterial({ color: 0x34495e, metalness: 0.7, roughness: 0.3 });
-
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.04, 0.15), metalMat);
-  rail.position.y = 0.02;
-  g.add(rail);
-
-  for (let i = 0; i < 4; i++) {
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.022, 8, 16, Math.PI), metalMat);
-    arch.position.set(i * 0.5 - 0.75, 0.22, 0);
-    arch.castShadow = true;
-    g.add(arch);
-  }
-
-  return g;
-}
-
-function createEmergencySiren() {
-  const g = new THREE.Group();
-  const metalMat = new THREE.MeshStandardMaterial({ color: 0x555555, metalness: 0.7, roughness: 0.3 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xe74c3c, emissive: 0xc0392b, emissiveIntensity: 2.2 });
-
-  // Poste
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.5, 10), metalMat);
-  pole.position.y = 1.25;
-  g.add(pole);
-
-  // Megáfonos de alarma
-  [-1, 1].forEach(dir => {
-    const horn = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.3, 12), metalMat);
-    horn.rotation.z = dir * Math.PI / 2;
-    horn.position.set(dir * 0.18, 2.1, 0);
-    g.add(horn);
-  });
-
-  // Baliza luminosa roja en la punta
-  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.2, 12), redMat);
-  beacon.position.y = 2.45;
-  g.add(beacon);
-
-  return g;
-}
-
-function createSteppingStones(positions) {
-  const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({
-    color: 0x827e74,
-    roughness: 0.92,
-    polygonOffset: true,
-    polygonOffsetFactor: -2,
-    polygonOffsetUnits: -2
-  });
-  positions.forEach((p, idx) => {
-    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.35 + (idx % 3) * 0.08, 0.42 + (idx % 3) * 0.08, 0.14, 7), stoneMat);
-    stone.position.set(p[0], 0.07, p[1]);
-    stone.rotation.y = idx * 1.3;
-    stone.receiveShadow = true;
-    g.add(stone);
-  });
-  return g;
-}
-
-// ── ESTACIÓN 05: TARJETA COSMOS (PABELLÓN DE BENEFICIOS & CONVENIOS VIP) ─────
-
-function createCosmosVIPPedestal() {
-  const g = new THREE.Group();
-  
-  // Materiales elegantes: Mármol blanco, oro pulido, terciopelo azul noche y zafiro
-  const marbleMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.05 });
-  const darkMarbleMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.9, roughness: 0.18 });
-  const cardBodyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.7, roughness: 0.2 });
-  const cardChipMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.95, roughness: 0.12 });
-  const velvetNavyMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.65 });
-  const velvetRedMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.65 });
-  const cyanGlowMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 3.2, roughness: 0.1 });
-
-  // 1. Base escalonada de mármol pulido con bisel dorado
-  const basePlinth = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.40, 0.22, 24), darkMarbleMat);
-  basePlinth.position.y = 0.11;
-  basePlinth.receiveShadow = true;
-  g.add(basePlinth);
-
-  const goldPlinthRing = new THREE.Mesh(new THREE.TorusGeometry(1.26, 0.035, 8, 32), goldMat);
-  goldPlinthRing.rotation.x = Math.PI / 2;
-  goldPlinthRing.position.y = 0.22;
-  g.add(goldPlinthRing);
-
-  const topPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.42, 24), marbleMat);
-  topPlinth.position.y = 0.43;
-  topPlinth.castShadow = true;
-  topPlinth.receiveShadow = true;
-  g.add(topPlinth);
-
-  // Cojín circular de terciopelo azul marino sobre el pedestal
-  const cushion = new THREE.Mesh(new THREE.CylinderGeometry(0.80, 0.84, 0.12, 24), velvetNavyMat);
-  cushion.position.y = 0.70;
-  g.add(cushion);
-
-  const cushionGoldTrim = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.022, 6, 24), goldMat);
-  cushionGoldTrim.rotation.x = Math.PI / 2;
-  cushionGoldTrim.position.y = 0.76;
-  g.add(cushionGoldTrim);
-
-  // Postes de cordón VIP (Stanchions de latón pulido y cordón rojo)
-  const stanchionAngles = [Math.PI * 0.25, Math.PI * 0.75, Math.PI * 1.25, Math.PI * 1.75];
-  const stanchionRadius = 1.25;
-  const polePositions = [];
-
-  stanchionAngles.forEach(ang => {
-    const px = Math.cos(ang) * stanchionRadius;
-    const pz = Math.sin(ang) * stanchionRadius;
-    polePositions.push([px, pz]);
-
-    const sBase = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.04, 12), goldMat);
-    sBase.position.set(px, 0.02, pz);
-    g.add(sBase);
-
-    const sPole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.90, 8), goldMat);
-    sPole.position.set(px, 0.47, pz);
-    sPole.castShadow = true;
-    g.add(sPole);
-
-    const sCap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), goldMat);
-    sCap.position.set(px, 0.94, pz);
-    g.add(sCap);
-  });
-
-  // Cordones de terciopelo rojo entre postes
-  for (let i = 0; i < polePositions.length; i++) {
-    // Solo cordones en laterales y fondo, dejando el frente despejado
-    if (i === 0) continue; 
-    const p1 = polePositions[i];
-    const p2 = polePositions[(i + 1) % polePositions.length];
-    const mx = (p1[0] + p2[0]) / 2;
-    const mz = (p1[1] + p2[1]) / 2;
-    const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
-    const ang = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
-
-    const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, dist * 0.96, 8), velvetRedMat);
-    rope.position.set(mx, 0.82, mz);
-    rope.rotation.z = Math.PI / 2;
-    rope.rotation.y = -ang;
-    g.add(rope);
-  }
-
-  return g;
-}
-
-// Flanco Izquierdo: Mostrador Noble de Convenios Comerciales (Restaurantes, Alimentos, Moda & Tiendas)
-function createCosmosMerchantsBooth() {
-  const g = new THREE.Group();
-
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x4a2c17, roughness: 0.72 });
-  const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x2b180d, roughness: 0.8 });
-  const navyClothMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.68 });
-  const goldClothMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.65 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf3ba2f, metalness: 0.85, roughness: 0.25 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 });
-  const wickerMat = new THREE.MeshStandardMaterial({ color: 0xb4793f, roughness: 0.88 });
-  const appleMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
-  const grapeMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.4 });
-  const breadMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.85 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.15, transparent: true, opacity: 0.85 });
-
-  // 1. Mostrador noble de madera oscura (sin techos/toldos para evitar saturación visual)
-  const table = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.09, 0.95), darkWoodMat);
-  table.position.y = 0.78;
-  table.castShadow = true;
-  g.add(table);
-
-  // Faldón de mesa con terciopelo azul marino
-  const runner = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.015, 0.90), navyClothMat);
-  runner.position.y = 0.83;
-  g.add(runner);
-
-  // 4 Patas robustas de madera torneada
-  [[-0.95, -0.36], [0.95, -0.36], [-0.95, 0.36], [0.95, 0.36]].forEach(([px, pz]) => {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.78, 8), woodMat);
-    leg.position.set(px, 0.39, pz);
-    leg.castShadow = true;
-    g.add(leg);
-  });
-
-  // 2. Canasta de mimbre con alimentos gourmet (Restaurantes afiliados)
-  const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.15, 12), wickerMat);
-  basket.position.set(-0.68, 0.91, 0.05);
-  basket.castShadow = true;
-  g.add(basket);
-
-  // Pan baguette artesanal
-  const bread = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.22, 4, 8), breadMat);
-  bread.rotation.z = 0.6;
-  bread.position.set(-0.70, 1.03, 0.05);
-  g.add(bread);
-
-  // Frutas en la canasta (manzanas rojas y uvas)
-  [[-0.75, 1.00, -0.04], [-0.60, 1.00, 0.04], [-0.66, 1.02, 0.10]].forEach(([fx, fy, fz], idx) => {
-    const fruit = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), idx === 1 ? grapeMat : appleMat);
-    fruit.position.set(fx, fy, fz);
-    g.add(fruit);
-  });
-
-  // Botella de vino / aceite gourmet
-  const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.25, 8), glassMat);
-  bottle.position.set(-0.38, 0.96, -0.15);
-  bottle.castShadow = true;
-  g.add(bottle);
-
-  // 3. Paquetes de regalo de boutiques y tiendas departamentales afiliadas
-  const giftBox1 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.26, 0.26), navyClothMat);
-  giftBox1.position.set(0.18, 0.96, 0.05);
-  giftBox1.castShadow = true;
-  g.add(giftBox1);
-
-  const ribbon1 = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.27, 0.05), goldMat);
-  ribbon1.position.set(0.18, 0.96, 0.05);
-  g.add(ribbon1);
-
-  const giftBox2 = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.22, 0.22), goldClothMat);
-  giftBox2.position.set(0.55, 0.94, -0.08);
-  giftBox2.rotation.y = 0.35;
-  giftBox2.castShadow = true;
-  g.add(giftBox2);
-
-  // 4. Directorio / Catálogo de Convenios en atril
-  const brochureStand = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.03, 0.25), darkWoodMat);
-  brochureStand.rotation.x = -0.3;
-  brochureStand.position.set(0.82, 0.90, 0.12);
-  g.add(brochureStand);
-
-  const brochure = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.02, 0.22), parchmentMat);
-  brochure.rotation.x = -0.3;
-  brochure.position.set(0.82, 0.92, 0.12);
-  g.add(brochure);
-
-  // Placa frontal grabada: "CONVENIOS COMERCIALES"
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.16, 0.04), goldMat);
-  plaque.position.set(0, 0.70, 0.46);
-  g.add(plaque);
-
-  return g;
-}
-
-// Flanco Derecho: Mostrador Noble de Salud, Deporte, Gimnasios y Puntos Cosmos
-function createCosmosWellnessRewardsBooth() {
-  const g = new THREE.Group();
-
-  const woodMat = new THREE.MeshStandardMaterial({ color: 0x4a2c17, roughness: 0.72 });
-  const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x2b180d, roughness: 0.8 });
-  const goldClothMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.65 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: 0xf3ba2f, metalness: 0.88, roughness: 0.22 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.8, roughness: 0.3 });
-  const towelMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.95 });
-  const towelStripeMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.9 });
-  
-  const potionEmerald = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 1.8, roughness: 0.2 });
-  const potionRuby = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 1.8, roughness: 0.2 });
-  const potionSapphire = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 1.8, roughness: 0.2 });
-
-  // 1. Mostrador noble de madera oscura (sin techos/toldos)
-  const table = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.09, 0.95), darkWoodMat);
-  table.position.y = 0.78;
-  table.castShadow = true;
-  g.add(table);
-
-  // Faldón de mesa con terciopelo dorado
-  const runner = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.015, 0.90), goldClothMat);
-  runner.position.y = 0.83;
-  g.add(runner);
-
-  // 4 Patas robustas
-  [[-0.95, -0.36], [0.95, -0.36], [-0.95, 0.36], [0.95, 0.36]].forEach(([px, pz]) => {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.78, 8), woodMat);
-    leg.position.set(px, 0.39, pz);
-    leg.castShadow = true;
-    g.add(leg);
-  });
-
-  // 2. Frascos de salud, farmacia y botica preventiva (Membresías de Salud & Dental)
-  const potionRack = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.26), darkWoodMat);
-  potionRack.position.set(-0.65, 0.87, -0.08);
-  g.add(potionRack);
-
-  [potionEmerald, potionRuby, potionSapphire].forEach((pMat, idx) => {
-    const flask = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.17, 8), pMat);
-    flask.position.set(-0.85 + idx * 0.20, 0.98, -0.08);
-    flask.castShadow = true;
-    g.add(flask);
-
-    const cork = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.045, 6), darkWoodMat);
-    cork.position.set(-0.85 + idx * 0.20, 1.09, -0.08);
-    g.add(cork);
-  });
-
-  // 3. Pesas de fitness y toalla deportiva enrollada
-  const towel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.32, 12), towelMat);
-  towel.rotation.z = Math.PI / 2;
-  towel.position.set(-0.62, 0.90, 0.22);
-  towel.castShadow = true;
-  g.add(towel);
-
-  const tStripe = new THREE.Mesh(new THREE.TorusGeometry(0.081, 0.014, 6, 16), towelStripeMat);
-  tStripe.rotation.y = Math.PI / 2;
-  tStripe.position.set(-0.62, 0.90, 0.22);
-  g.add(tStripe);
-
-  // Mancuernas de fitness
-  [[-0.10, 0.05], [0.12, -0.10]].forEach(([dx, dz]) => {
-    const dGroup = new THREE.Group();
-    dGroup.position.set(dx, 0.88, dz);
-    dGroup.rotation.y = 0.4;
-
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.24, 6), ironMat);
-    bar.rotation.z = Math.PI / 2;
-    dGroup.add(bar);
-
-    [-0.10, 0.10].forEach(hx => {
-      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.045, 6), ironMat);
-      head.rotation.z = Math.PI / 2;
-      head.position.x = hx;
-      dGroup.add(head);
-    });
-    g.add(dGroup);
-  });
-
-  // 4. Bandeja dorada con Monedas / Puntos Cosmos de Recompensas
-  const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.27, 0.03, 16), goldMat);
-  tray.position.set(0.65, 0.87, 0.06);
-  g.add(tray);
-
-  for (let c = 0; c < 12; c++) {
-    const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.012, 8), goldMat);
-    const ang = (c / 12) * Math.PI * 2;
-    const r = 0.08 + (c % 3) * 0.05;
-    coin.position.set(0.65 + Math.cos(ang) * r, 0.89 + (c % 4) * 0.014, 0.06 + Math.sin(ang) * r);
-    g.add(coin);
-  }
-
-  // Placa frontal grabada: "SALUD & BIENESTAR"
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.16, 0.04), goldMat);
-  plaque.position.set(0, 0.70, 0.46);
-  g.add(plaque);
-
-  return g;
-}
-
-// ── ESTACIÓN 06: HISTORIA & MUSEO CONSISTORIAL ────────────────────────────────
-
-function createFoundationalMonument() {
-  const g = new THREE.Group();
-  const graniteMat = new THREE.MeshStandardMaterial({ color: 0x544f48, roughness: 0.88 });
-  const darkGraniteMat = new THREE.MeshStandardMaterial({ color: 0x3d3934, roughness: 0.9 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.75, roughness: 0.35 });
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x00d2ff, emissive: 0x0088cc, emissiveIntensity: 2.5, roughness: 0.15 });
-
-  // 1. Pedestal octogonal de granito labrado
-  const base1 = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.30, 8), darkGraniteMat);
-  base1.position.y = 0.15;
-  base1.receiveShadow = true;
-  g.add(base1);
-
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.90, 1.05, 0.80, 8), graniteMat);
-  plinth.position.y = 0.70;
-  plinth.castShadow = true;
-  plinth.receiveShadow = true;
-  g.add(plinth);
-
-  // Herrajes de bronce en el pedestal
-  const ironRim = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.035, 6, 24), ironMat);
-  ironRim.rotation.x = Math.PI / 2;
-  ironRim.position.y = 1.10;
-  g.add(ironRim);
-
-  // 4 Placas de bronce grabadas con las 4 Eras
-  for (let i = 0; i < 4; i++) {
-    const ang = (i / 4) * Math.PI * 2;
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.03), brassMat);
-    plaque.position.set(Math.sin(ang) * 0.91, 0.72, Math.cos(ang) * 0.91);
-    plaque.rotation.y = ang;
-    g.add(plaque);
-  }
-
-  // 2. Gran Esfera Armilar y Astrolabio Solar de Bronce
-  const armillary = new THREE.Group();
-  armillary.position.y = 1.75;
-
-  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.20, 0.35, 8), brassMat);
-  stand.position.y = -0.18;
-  armillary.add(stand);
-
-  const meridian = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.04, 6, 32), brassMat);
-  armillary.add(meridian);
-
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.60, 0.032, 6, 32), brassMat);
-  ring1.rotation.x = Math.PI / 3;
-  armillary.add(ring1);
-
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.028, 6, 32), brassMat);
-  ring2.rotation.y = Math.PI / 4;
-  armillary.add(ring2);
-
-  const sunCore = new THREE.Mesh(new THREE.SphereGeometry(0.20, 16, 16), coreMat);
-  armillary.add(sunCore);
-
-  const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.5, 6), brassMat);
-  axis.rotation.z = Math.PI / 6;
-  armillary.add(axis);
-
-  const sunLight = new THREE.PointLight(0xffb703, 2.6, 6.5);
-  sunLight.position.y = 0.1;
-  armillary.add(sunLight);
-
-  g.add(armillary);
-  g.userData.armillary = armillary;
-  g.userData.ring1 = ring1;
-  g.userData.ring2 = ring2;
-
-  return g;
-}
-
-function createHistoricalMilestonesGallery() {
-  const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5e584f, roughness: 0.88 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.82 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const velvetRedMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.75, roughness: 0.35 });
-
-  const milestones = [
-    { x: -1.75, z: 0.25, rotY: 0.28, type: 'origin' },
-    { x: -0.60, z: -0.05, rotY: 0.10, type: 'expansion' },
-    { x: 0.60, z: -0.05, rotY: -0.10, type: 'digital' },
-    { x: 1.75, z: 0.25, rotY: -0.28, type: 'present' }
-  ];
-
-  milestones.forEach((m, idx) => {
-    const col = new THREE.Group();
-    col.position.set(m.x, 0, m.z);
-    col.rotation.y = m.rotY;
-
-    // Pedestal de piedra con capitel de roble oscuro
-    const bBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.18, 0.58), stoneMat);
-    bBase.position.y = 0.09;
-    bBase.receiveShadow = true;
-    col.add(bBase);
-
-    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.48, 1.10, 0.40), stoneMat);
-    shaft.position.y = 0.73;
-    shaft.castShadow = true;
-    col.add(shaft);
-
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.08, 0.46), darkOakMat);
-    cap.position.y = 1.32;
-    col.add(cap);
-
-    // Placa de bronce con el año grabado
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.02), brassMat);
-    plaque.position.set(0, 0.85, 0.21);
-    col.add(plaque);
-
-    if (m.type === 'origin') {
-      // 1998: Pergamino de fundación con sello de lacre rojo y farol
-      const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.26, 8), parchmentMat);
-      scroll.rotation.z = Math.PI / 2;
-      scroll.position.set(0, 1.40, 0.05);
-      col.add(scroll);
-
-      const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 6), velvetRedMat);
-      seal.position.set(0, 1.44, 0.08);
-      col.add(seal);
-
-      const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.12), ironMat);
-      lantern.position.set(0.16, 1.45, -0.10);
-      col.add(lantern);
-    } else if (m.type === 'expansion') {
-      // 2008: Brújula náutica dorada y mapa enrollado
-      const compass = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.11, 0.06, 12), brassMat);
-      compass.position.set(-0.08, 1.39, 0);
-      col.add(compass);
-
-      const spyglass = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.035, 0.28, 8), brassMat);
-      spyglass.rotation.z = 0.6;
-      spyglass.position.set(0.10, 1.42, 0.02);
-      col.add(spyglass);
-    } else if (m.type === 'digital') {
-      // 2018: Engranaje de relojería de bronce
-      const gear = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 8), brassMat);
-      gear.position.set(0, 1.39, 0);
-      col.add(gear);
-    } else {
-      // Presente: Corona de laureles dorados sobre cojín carmesí
-      const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.26), velvetRedMat);
-      cushion.position.set(0, 1.40, 0);
-      col.add(cushion);
-
-      const wreath = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.022, 6, 16), brassMat);
-      wreath.rotation.x = Math.PI / 2;
-      wreath.position.set(0, 1.46, 0);
-      col.add(wreath);
-    }
-
-    g.add(col);
-
-    if (idx < milestones.length - 1) {
-      const nextM = milestones[idx + 1];
-      const midX = (m.x + nextM.x) / 2;
-      const midZ = (m.z + nextM.z) / 2;
-      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.0, 6), velvetRedMat);
-      rope.rotation.z = Math.PI / 2;
-      rope.position.set(midX, 0.85, midZ + 0.10);
-      g.add(rope);
-    }
-  });
-
-  return g;
-}
-
-function createCorporateHeritageMemorial() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x462d18, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x301e10, roughness: 0.86 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.75, roughness: 0.35 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const redVelvetMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-
-  // 1. Tríptico mural de madera de roble con molduras
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.35, 0.20), oakMat);
-  wall.position.set(0, 0.95, -0.4);
-  wall.castShadow = true;
-  g.add(wall);
-
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 0.30), darkOakMat);
-  roof.position.set(0, 1.66, -0.4);
-  g.add(roof);
-
-  // 3 Placas de bronce para Misión, Visión y Valores
-  [-0.80, 0, 0.80].forEach(x => {
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.85, 0.03), darkOakMat);
-    frame.position.set(x, 0.98, -0.28);
-    g.add(frame);
-
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.75, 0.02), brassMat);
-    plate.position.set(x, 0.98, -0.26);
-    g.add(plate);
-  });
-
-  // 2. Gran Atril de Roble con el Libro de Crónicas
-  const lectern = new THREE.Group();
-  lectern.position.set(-0.55, 0, 0.55);
-
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.12, 0.45), darkOakMat);
-  base.position.y = 0.06;
-  lectern.add(base);
-
-  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 0.78, 8), oakMat);
-  pillar.position.y = 0.51;
-  pillar.castShadow = true;
-  lectern.add(pillar);
-
-  const slant = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.05, 0.50), oakMat);
-  slant.position.set(0, 0.96, 0);
-  slant.rotation.x = -0.32;
-  lectern.add(slant);
-
-  const book = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.04, 0.38), parchmentMat);
-  book.position.set(0, 0.99, 0);
-  book.rotation.x = -0.32;
-  lectern.add(book);
-
-  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.01, 0.44), redVelvetMat);
-  ribbon.position.set(0, 1.02, 0);
-  ribbon.rotation.x = -0.32;
-  lectern.add(ribbon);
-
-  g.add(lectern);
-
-  // 3. Candelabro de hierro de 3 velas encendidas
-  const candelabra = new THREE.Group();
-  candelabra.position.set(0.75, 0, 0.50);
-
-  const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.08, 8), ironMat);
-  cBase.position.y = 0.04;
-  candelabra.add(cBase);
-
-  const cPole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 1.2, 8), ironMat);
-  cPole.position.y = 0.64;
-  candelabra.add(cPole);
-
-  [-0.18, 0, 0.18].forEach((cx, idx) => {
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 6), ironMat);
-    arm.position.set(cx, 1.24 + (idx === 1 ? 0.08 : 0), 0);
-    candelabra.add(arm);
-
-    const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 6), parchmentMat);
-    candle.position.set(cx, 1.38 + (idx === 1 ? 0.08 : 0), 0);
-    candelabra.add(candle);
-
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 6), new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xff7700, emissiveIntensity: 3.0 }));
-    flame.position.set(cx, 1.48 + (idx === 1 ? 0.08 : 0), 0);
-    candelabra.add(flame);
-  });
-
-  const cLight = new THREE.PointLight(0xffa726, 2.0, 4.5);
-  cLight.position.set(0, 1.55, 0);
-  candelabra.add(cLight);
-
-  g.add(candelabra);
-
-  return g;
-}
-
-// ── ESTACIÓN 07: NPS (VOZ DEL CLIENTE & CALIDAD) ──────────────────────────────
-
-function createNPSScaleMonument() {
-  const g = new THREE.Group();
-  const mahoganyMat = new THREE.MeshStandardMaterial({ color: 0x422614, roughness: 0.78 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x2e190d, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.75, roughness: 0.35 });
-  const copperMat = new THREE.MeshStandardMaterial({ color: 0xb86532, metalness: 0.78, roughness: 0.32 });
-
-  const rubyMat = new THREE.MeshStandardMaterial({ color: 0xff1e4d, emissive: 0xcc092f, emissiveIntensity: 2.2, roughness: 0.15 });
-  const amberMat = new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xd97706, emissiveIntensity: 2.2, roughness: 0.15 });
-  const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 2.5, roughness: 0.15 });
-
-  // 1. Base semicircular de madera de caoba con herrajes de latón
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.5, 0.22, 24, 1, false, 0, Math.PI), mahoganyMat);
-  base.rotation.y = Math.PI / 2;
-  base.position.y = 0.11;
-  base.receiveShadow = true;
-  g.add(base);
-
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.035, 6, 24, Math.PI), brassMat);
-  rim.rotation.x = Math.PI / 2;
-  rim.rotation.z = Math.PI;
-  rim.position.y = 0.22;
-  g.add(rim);
-
-  // 2. Las 11 Columnas de madera torneada de la Escala NPS (0 al 10)
-  const totalSteps = 11;
-  const arcSpan = Math.PI * 0.90;
-  const startAng = -arcSpan / 2;
-  const radius = 1.75;
-
-  for (let i = 0; i < totalSteps; i++) {
-    const fraction = i / (totalSteps - 1);
-    const ang = startAng + fraction * arcSpan;
-    const px = Math.sin(ang) * radius;
-    const pz = Math.cos(ang) * radius;
-
-    const colGroup = new THREE.Group();
-    colGroup.position.set(px, 0.22, pz);
-    colGroup.rotation.y = ang + Math.PI;
-
-    const colHeight = 0.45 + (i >= 9 ? 0.35 : (i >= 7 ? 0.20 : 0.08));
-    const colMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, colHeight, 8), darkOakMat);
-    colMesh.position.y = colHeight / 2;
-    colMesh.castShadow = true;
-    colGroup.add(colMesh);
-
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.04, 8), brassMat);
-    cap.position.y = colHeight + 0.02;
-    colGroup.add(cap);
-
-    // Chapa con el número (0-10)
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.11, 0.02), brassMat);
-    plaque.position.set(0, colHeight * 0.55, 0.10);
-    colGroup.add(plaque);
-
-    g.add(colGroup);
-  }
-
-  // 3. Gran Barómetro / Dial de Madera y Latón Central
-  const dialGroup = new THREE.Group();
-  dialGroup.position.set(0, 0.22, 0.15);
-
-  const dialPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.70, 0.75, 12), mahoganyMat);
-  dialPlinth.position.y = 0.375;
-  dialPlinth.castShadow = true;
-  dialGroup.add(dialPlinth);
-
-  const dialBezel = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.04, 6, 24), brassMat);
-  dialBezel.position.y = 0.78;
-  dialBezel.rotation.x = Math.PI / 2;
-  dialGroup.add(dialBezel);
-
-  const dialPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.03, 16), darkOakMat);
-  dialPlate.position.y = 0.76;
-  dialGroup.add(dialPlate);
-
-  // Arco coloreado de las 3 zonas (Detractor, Pasivo, Promotor)
-  const arcDet = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.03, 4, 12, Math.PI * 0.45), rubyMat);
-  arcDet.rotation.x = Math.PI / 2;
-  arcDet.rotation.z = Math.PI * 0.85;
-  arcDet.position.y = 0.785;
-  dialGroup.add(arcDet);
-
-  const arcPro = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.03, 4, 12, Math.PI * 0.35), emeraldMat);
-  arcPro.rotation.x = Math.PI / 2;
-  arcPro.rotation.z = -Math.PI * 0.20;
-  arcPro.position.y = 0.785;
-  dialGroup.add(arcPro);
-
-  // Aguja de cobre apuntando con orgullo hacia la zona Promotor (10)
-  const needle = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.44), copperMat);
-  needle.position.set(0.08, 0.81, -0.10);
-  needle.rotation.y = -0.55;
-  dialGroup.add(needle);
-
-  const needleHub = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), brassMat);
-  needleHub.position.y = 0.81;
-  dialGroup.add(needleHub);
-
-  g.add(dialGroup);
-
-  return g;
-}
-
-function createNPSSurveyDesk() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: 0.8 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x331f0e, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const rubyMat = new THREE.MeshStandardMaterial({ color: 0xff1e4d, roughness: 0.3 });
-  const amberMat = new THREE.MeshStandardMaterial({ color: 0xffa726, roughness: 0.3 });
-  const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.3 });
-
-  // 1. Pupitre de encuesta de madera
-  const desk = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.85), oakMat);
-  desk.position.y = 0.78;
-  desk.castShadow = true;
-  g.add(desk);
-
-  [[-0.78, -0.32], [0.78, -0.32], [-0.78, 0.32], [0.78, 0.32]].forEach(([x, z]) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.78, 0.08), darkOakMat);
-    leg.position.set(x, 0.39, z);
-    g.add(leg);
-  });
-
-  // 2. Urna de votación de madera con ranura de bronce
-  const ballotBox = new THREE.Group();
-  ballotBox.position.set(0.55, 0.82, -0.05);
-
-  const bBody = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.42, 0.32), darkOakMat);
-  bBody.position.y = 0.21;
-  bBody.castShadow = true;
-  ballotBox.add(bBody);
-
-  const bCap = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.04, 0.36), brassMat);
-  bCap.position.y = 0.44;
-  ballotBox.add(bCap);
-
-  const bSlot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.02), brassMat);
-  bSlot.position.set(0, 0.46, 0);
-  ballotBox.add(bSlot);
-
-  g.add(ballotBox);
-
-  // 3. Tres recipientes de madera con fichas de votación
-  [-0.15, 0.02, 0.19].forEach((x, idx) => {
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.08, 8), darkOakMat);
-    cup.position.set(x, 0.86, 0.20);
-    g.add(cup);
-
-    const tokenMat = (idx === 0 ? rubyMat : idx === 1 ? amberMat : emeraldMat);
-    const token = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 8), tokenMat);
-    token.position.set(x, 0.91, 0.20);
-    g.add(token);
-  });
-
-  // 4. Tablilla de encuesta con pergamino
-  const clipboard = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.02, 0.40), darkOakMat);
-  clipboard.position.set(-0.48, 0.83, 0.02);
-  g.add(clipboard);
-
-  const pSheet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.01, 0.34), parchmentMat);
-  pSheet.position.set(-0.48, 0.845, 0.02);
-  g.add(pSheet);
-
-  return g;
-}
-
-function createNPSProtocolBoard() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x462d18, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x301e10, roughness: 0.86 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-
-  // 1. Tablón de madera con tejadillo rústico
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.30, 0.14), oakMat);
-  frame.position.set(0, 0.95, 0);
-  frame.castShadow = true;
-  g.add(frame);
-
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.08, 0.26), darkOakMat);
-  roof.position.set(0, 1.64, 0);
-  g.add(roof);
-
-  [-0.95, 0.95].forEach(x => {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.5, 0.10), darkOakMat);
-    post.position.set(x, 0.75, 0);
-    g.add(post);
-  });
-
-  // 3 Tablillas con los pasos del Closed Loop
-  [-0.68, 0, 0.68].forEach((x, idx) => {
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.82, 0.03), darkOakMat);
-    plaque.position.set(x, 0.95, 0.08);
-    g.add(plaque);
-
-    const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.70, 0.02), parchmentMat);
-    sheet.position.set(x, 0.95, 0.10);
-    g.add(sheet);
-
-    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.04, 0.025), redMat);
-    ribbon.position.set(x, 1.25, 0.105);
-    g.add(ribbon);
-
-    const numBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 8), brassMat);
-    numBadge.rotation.x = Math.PI / 2;
-    numBadge.position.set(x, 1.25, 0.12);
-    g.add(numBadge);
-  });
-
-  return g;
-}
-
-// ── ESTACIÓN 08: GESTOR DOCUMENTAL (SCRIPTORIUM & ARCHIVO) ────────────────────
-
-function createDocManagerArchiveDisplay() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x462d18, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x2e190d, roughness: 0.86 });
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5a544c, roughness: 0.88 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const cyanOrbMat = new THREE.MeshStandardMaterial({ color: 0x00d2ff, emissive: 0x0088cc, emissiveIntensity: 2.5, roughness: 0.15 });
-
-  // 1. Pedestal de lectura de cantería y roble
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.26, 8), stoneMat);
-  base.position.y = 0.13;
-  base.receiveShadow = true;
-  g.add(base);
-
-  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 0.75, 8), stoneMat);
-  col.position.y = 0.635;
-  col.castShadow = true;
-  g.add(col);
-
-  const tableTop = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 1.1), oakMat);
-  tableTop.position.set(0, 1.05, 0);
-  tableTop.castShadow = true;
-  g.add(tableTop);
-
-  // 2. Gran Tomo Maestro de Archivo Digital abierto
-  const book = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.50), parchmentMat);
-  book.position.set(0, 1.11, 0.05);
-  g.add(book);
-
-  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.06, 0.51), darkOakMat);
-  spine.position.set(0, 1.11, 0.05);
-  g.add(spine);
-
-  return g;
-}
-
-function createArchiveBookshelfUnits() {
-  const g = new THREE.Group();
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x362111, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const bookColors = [
-    new THREE.MeshStandardMaterial({ color: 0x8a1c14, roughness: 0.7 }),
-    new THREE.MeshStandardMaterial({ color: 0x1a4329, roughness: 0.7 }),
-    new THREE.MeshStandardMaterial({ color: 0x163456, roughness: 0.7 }),
-    new THREE.MeshStandardMaterial({ color: 0x6e471d, roughness: 0.75 })
-  ];
-
-  // 2 Estanterías altas de archivo
-  [-1.4, 1.4].forEach(bx => {
-    const shelf = new THREE.Group();
-    shelf.position.set(bx, 0, -0.3);
-
-    // Mueble de estantería
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.70, 0.38), darkOakMat);
-    body.position.y = 0.85;
-    body.castShadow = true;
-    shelf.add(body);
-
-    // 3 Baldas con libros modelados y pergaminos
-    for (let s = 0; s < 3; s++) {
-      const sy = 0.35 + s * 0.48;
-      for (let b = 0; b < 6; b++) {
-        const bMat = bookColors[(s * 3 + b) % bookColors.length];
-        const bookMesh = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.28 + (b % 3) * 0.04, 0.24), bMat);
-        bookMesh.position.set(-0.20 + b * 0.08, sy, 0.05);
-        shelf.add(bookMesh);
-      }
-
-      // Casillero con pergaminos enrollados
-      const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.22, 6), parchmentMat);
-      scroll.rotation.x = Math.PI / 2;
-      scroll.position.set(0.24, sy, 0.05);
-      shelf.add(scroll);
-    }
-
-    // Tirador de latón en la cornisa
-    const tag = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.02), brassMat);
-    tag.position.set(0, 1.62, 0.20);
-    shelf.add(tag);
-
-    g.add(shelf);
-  });
-
-  return g;
-}
-
-function createScriptoriumFilingDesk() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: 0.8 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x331f0e, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-
-  // Pupitre inclinado de escriba
-  const table = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.08, 0.75), oakMat);
-  table.position.y = 0.76;
-  table.castShadow = true;
-  g.add(table);
-
-  [[-0.55, -0.28], [0.55, -0.28], [-0.55, 0.28], [0.55, 0.28]].forEach(([x, z]) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.76, 0.07), darkOakMat);
-    leg.position.set(x, 0.38, z);
-    g.add(leg);
-  });
-
-  // Bandejas de 3 niveles de documentos ("Entrada", "En Revisión", "Archivado")
-  const trayGroup = new THREE.Group();
-  trayGroup.position.set(0.38, 0.80, 0);
-  for (let t = 0; t < 3; t++) {
-    const tray = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.26), darkOakMat);
-    tray.position.y = t * 0.08;
-    trayGroup.add(tray);
-
-    const doc = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.02, 0.20), parchmentMat);
-    doc.position.y = t * 0.08 + 0.025;
-    trayGroup.add(doc);
-  }
-  g.add(trayGroup);
-
-  // Lupa de lectura con mango de madera
-  const magGlass = new THREE.Group();
-  magGlass.position.set(-0.35, 0.82, -0.10);
-  const mRing = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 6, 16), brassMat);
-  mRing.rotation.x = Math.PI / 2;
-  magGlass.add(mRing);
-  const mHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, 0.12, 6), darkOakMat);
-  mHandle.rotation.z = Math.PI / 3;
-  mHandle.position.set(0.07, 0, 0.05);
-  magGlass.add(mHandle);
-  g.add(magGlass);
-
-  // Sello oficial de aprobación con mango torneado
-  const stamp = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, 0.10, 8), darkOakMat);
-  stamp.position.set(-0.15, 0.85, 0.15);
-  g.add(stamp);
-
-  const stampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 8), brassMat);
-  stampBase.position.set(-0.15, 0.81, 0.15);
-  g.add(stampBase);
-
-  return g;
-}
-
-// ── ESTACIÓN 09: CÓDIGO DE ÉTICA (TRIBUNAL DE INTEGRIDAD) ─────────────────────
-
-function createEthicsJusticeMonument() {
-  const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5e584f, roughness: 0.88 });
-  const darkStoneMat = new THREE.MeshStandardMaterial({ color: 0x3d3934, roughness: 0.9 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.88, roughness: 0.25 });
-  const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 2.5, roughness: 0.15 });
-
-  // 1. Pedestal de cantería de piedra labrada
-  const base = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.24, 1.4), darkStoneMat);
-  base.position.y = 0.12;
-  base.receiveShadow = true;
-  g.add(base);
-
-  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 1.30, 8), stoneMat);
-  pillar.position.y = 0.89;
-  pillar.castShadow = true;
-  g.add(pillar);
-
-  const pillarCap = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.08, 8), brassMat);
-  pillarCap.position.y = 1.58;
-  g.add(pillarCap);
-
-  // 2. Gran Balanza Solar de la Justicia Ética en Latón Dorado
-  const scaleBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.7, 8), brassMat);
-  scaleBeam.rotation.z = Math.PI / 2;
-  scaleBeam.position.set(0, 1.72, 0);
-  g.add(scaleBeam);
-
-  const scalePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.45, 8), brassMat);
-  scalePillar.position.set(0, 1.80, 0);
-  g.add(scalePillar);
-
-  [-0.72, 0.72].forEach(x => {
-    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.38, 4), brassMat);
-    chain.position.set(x, 1.52, 0);
-    g.add(chain);
-
-    const pan = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.04, 12), brassMat);
-    pan.position.set(x, 1.32, 0);
-    g.add(pan);
-  });
-
-  const ethLight = new THREE.PointLight(0x10b981, 2.0, 4.5);
-  ethLight.position.set(0, 1.85, 0.2);
-  g.add(ethLight);
-
-  return g;
-}
-
-function createOpenTomeOfEthics() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x462d18, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x301e10, roughness: 0.86 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-
-  // Atril de madera tallada
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 0.10, 8), darkOakMat);
-  base.position.y = 0.05;
-  g.add(base);
-
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.80, 8), oakMat);
-  stem.position.y = 0.48;
-  stem.castShadow = true;
-  g.add(stem);
-
-  const slant = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.54), oakMat);
-  slant.position.set(0, 0.94, 0);
-  slant.rotation.x = -0.32;
-  g.add(slant);
-
-  // Gran Tomo del Código de Ética
-  const book = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.04, 0.44), parchmentMat);
-  book.position.set(0, 0.97, 0);
-  book.rotation.x = -0.32;
-  g.add(book);
-
-  const bookmark = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.01, 0.48), redMat);
-  bookmark.position.set(0, 1.00, 0);
-  bookmark.rotation.x = -0.32;
-  g.add(bookmark);
-
-  // Vela encendida en candelero de latón
-  const candleBase = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.03, 8), brassMat);
-  candleBase.position.set(0.42, 0.90, -0.15);
-  g.add(candleBase);
-
-  const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 6), parchmentMat);
-  candle.position.set(0.42, 0.98, -0.15);
-  g.add(candle);
-
-  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.05, 6), new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xff7700, emissiveIntensity: 3.0 }));
-  flame.position.set(0.42, 1.08, -0.15);
-  g.add(flame);
-
-  return g;
-}
-
-function createConfidentialWhistleblowerBox() {
-  const g = new THREE.Group();
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x2e190d, roughness: 0.85 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x242830, metalness: 0.8, roughness: 0.32 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-
-  // Arcón / buzón vertical reforzado de roble y bandas de hierro
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.70, 8), darkOakMat);
-  post.position.y = 0.35;
-  g.add(post);
-
-  const box = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.58, 0.36), darkOakMat);
-  box.position.y = 0.98;
-  box.castShadow = true;
-  g.add(box);
-
-  // Bandas de hierro de refuerzo con remaches
-  [-0.20, 0.20].forEach(yOff => {
-    const band = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.37), ironMat);
-    band.position.set(0, 0.98 + yOff, 0);
-    g.add(band);
-  });
-
-  // Ranura superior para denuncias
-  const slot = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.025, 0.04), ironMat);
-  slot.position.set(0, 1.28, 0);
-  g.add(slot);
-
-  // Candado macizo de latón
-  const lock = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 0.04), brassMat);
-  lock.position.set(0, 0.95, 0.20);
-  g.add(lock);
-
-  // Cartelito rojo "Canal Confidencial"
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.12, 0.02), redMat);
-  plaque.position.set(0, 1.15, 0.19);
-  g.add(plaque);
-
-  return g;
-}
-
-// ── ESTACIÓN 10: CULTURA Y COMUNICACIÓN (ÁGORA & PREGONERO) ───────────────────
-
-function createCultureCommunicationMonument() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x301e10, roughness: 0.86 });
-  const slateMat = new THREE.MeshStandardMaterial({ color: 0x2b3844, roughness: 0.55 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-  const rubyMat = new THREE.MeshStandardMaterial({ color: 0xff1e4d, emissive: 0xcc092f, emissiveIntensity: 2.2, roughness: 0.15 });
-
-  // 1. Mural / Tablón de la Gaceta Comunitaria con techumbre de pizarra
-  const boardGroup = new THREE.Group();
-  boardGroup.position.set(0, 0, -0.3);
-
-  const panel = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.35, 0.12), oakMat);
-  panel.position.y = 1.0;
-  panel.castShadow = true;
-  boardGroup.add(panel);
-
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 0.32), slateMat);
-  roof.position.set(0, 1.71, 0);
-  boardGroup.add(roof);
-
-  [-1.0, 1.0].forEach(x => {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.6, 0.12), darkOakMat);
-    post.position.set(x, 0.80, 0);
-    boardGroup.add(post);
-  });
-
-  // Carteles, gacetas y reconocimientos de empleados
-  [-0.70, -0.22, 0.25, 0.70].forEach((x, idx) => {
-    const poster = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.52 + (idx % 2) * 0.15, 0.02), parchmentMat);
-    poster.position.set(x, 1.0 - (idx % 2) * 0.05, 0.07);
-    boardGroup.add(poster);
-
-    const pin = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), (idx === 1 ? rubyMat : brassMat));
-    pin.position.set(x, 1.25, 0.09);
-    boardGroup.add(pin);
-  });
-
-  g.add(boardGroup);
-
-  // 2. Podio del Pregonero con Clarín / Trompeta de Heraldo
-  const podium = new THREE.Group();
-  podium.position.set(-0.75, 0, 0.65);
-
-  const pBase = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.85, 0.55), oakMat);
-  pBase.position.y = 0.425;
-  pBase.castShadow = true;
-  podium.add(pBase);
-
-  const drapery = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.60, 0.03), redMat);
-  drapery.position.set(0, 0.48, 0.285);
-  podium.add(drapery);
-
-  // Clarín de heraldo de latón
-  const trumpet = new THREE.Group();
-  trumpet.position.set(0, 0.92, 0.10);
-  const tTube = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.025, 0.50, 8), brassMat);
-  tTube.rotation.x = Math.PI / 2;
-  trumpet.add(tTube);
-  const tBell = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.14, 8), brassMat);
-  tBell.rotation.x = -Math.PI / 2;
-  tBell.position.set(0, 0, 0.28);
-  trumpet.add(tBell);
-  const tBanner = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.18, 0.22), redMat);
-  tBanner.position.set(0, -0.12, 0.05);
-  trumpet.add(tBanner);
-  podium.add(trumpet);
-
-  g.add(podium);
-
-  // 3. Fogonata de Convivencia con bancos y laúd
-  const bonfire = new THREE.Group();
-  bonfire.position.set(0.75, 0, 0.65);
-
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6e685f, roughness: 0.9 });
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2;
-    const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.10, 0), stoneMat);
-    st.position.set(Math.cos(a) * 0.35, 0.06, Math.sin(a) * 0.35);
-    bonfire.add(st);
-  }
-  const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.35, 6), new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xff4400, emissiveIntensity: 2.8 }));
-  flameMesh.position.y = 0.18;
-  bonfire.add(flameMesh);
-
-  // Banco de tronco
-  const bench = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.85, 6), darkOakMat);
-  bench.rotation.z = Math.PI / 2;
-  bench.position.set(0, 0.12, 0.55);
-  bonfire.add(bench);
-
-  g.add(bonfire);
-
-  return g;
-}
-
-// ── ESTACIÓN 11: RUTA 90 (EVALUACIONES 30 - 60 - 90 DÍAS) ─────────────────────
-
-function createRoute90Monument() {
-  const g = new THREE.Group();
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0x5e584f, roughness: 0.88 });
-  const darkStoneMat = new THREE.MeshStandardMaterial({ color: 0x3d3934, roughness: 0.9 });
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: 0.82 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const leatherMat = new THREE.MeshStandardMaterial({ color: 0x663616, roughness: 0.75 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-
-  const sapphireMat = new THREE.MeshStandardMaterial({ color: 0x00d2ff, emissive: 0x0088cc, emissiveIntensity: 2.2, roughness: 0.15 });
-  const amberMat = new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xd97706, emissiveIntensity: 2.2, roughness: 0.15 });
-  const emeraldMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 2.5, roughness: 0.15 });
-
-  const milestones = [
-    { day: 30, x: -1.35, z: 0.25, color: sapphireMat, h: 0.95, label: '30 DÍAS' },
-    { day: 60, x: 0.0, z: -0.10, color: amberMat, h: 1.25, label: '60 DÍAS' },
-    { day: 90, x: 1.35, z: 0.25, color: emeraldMat, h: 1.55, label: '90 DÍAS' }
-  ];
-
-  // 1. Tres Monolitos de Hito a lo largo del sendero
-  milestones.forEach(m => {
-    const col = new THREE.Group();
-    col.position.set(m.x, 0, m.z);
-
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.18, 0.48), darkStoneMat);
-    base.position.y = 0.09;
-    base.receiveShadow = true;
-    col.add(base);
-
-    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.42, m.h, 0.36), stoneMat);
-    pillar.position.y = 0.18 + m.h / 2;
-    pillar.castShadow = true;
-    col.add(pillar);
-
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.06, 0.42), darkStoneMat);
-    cap.position.y = 0.18 + m.h + 0.03;
-    col.add(cap);
-
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.15, 0.025), brassMat);
-    plaque.position.set(0, 0.18 + m.h * 0.65, 0.19);
-    col.add(plaque);
-
-    if (m.day === 30) {
-      // Mochila de explorador en el suelo
-      const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.30, 0.18), leatherMat);
-      backpack.position.set(0.32, 0.15, 0.18);
-      col.add(backpack);
-    } else if (m.day === 60) {
-      // Escudo plateado apoyado
-      const shield = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.42, 0.04), new THREE.MeshStandardMaterial({ color: 0x95a5a6, metalness: 0.8, roughness: 0.3 }));
-      shield.rotation.y = 0.3;
-      shield.position.set(0.30, 0.22, 0.15);
-      col.add(shield);
-    } else {
-      // Corona de laureles dorados y diploma
-      const crown = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.024, 6, 16), brassMat);
-      crown.rotation.x = Math.PI / 2;
-      crown.position.set(0.32, 0.28, 0.12);
-      col.add(crown);
-
-      const dip = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 8), parchmentMat);
-      dip.rotation.z = Math.PI / 2;
-      dip.position.set(0.32, 0.10, 0.12);
-      col.add(dip);
-    }
-
-    g.add(col);
-  });
-
-  // 2. Poste indicador de madera con flechas
-  const signpost = new THREE.Group();
-  signpost.position.set(-0.70, 0, 0.85);
-
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.8, 8), oakMat);
-  post.position.y = 0.9;
-  signpost.add(post);
-
-  ['30 DÍAS', '60 DÍAS', '90 DÍAS (META)'].forEach((lbl, idx) => {
-    const arrow = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.12, 0.03), oakMat);
-    arrow.position.set(0.18, 1.1 + idx * 0.22, 0);
-    arrow.rotation.y = 0.15 * idx;
-    signpost.add(arrow);
-  });
-  g.add(signpost);
-
-  return g;
-}
-
-// ── ESTACIÓN 12: SINDICATO (FORO DE LA ALIANZA & DIÁLOGO SOCIAL) ──────────────
-
-function createUnionAllianceMonument() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x462d18, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x301e10, roughness: 0.86 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.85, roughness: 0.28 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.75, roughness: 0.35 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0x900f15, roughness: 0.65 });
-
-  // 1. Gran Mesa Redonda de la Alianza
-  const tableGroup = new THREE.Group();
-  tableGroup.position.set(0, 0, 0.35);
-
-  const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.09, 20), oakMat);
-  tableTop.position.y = 0.76;
-  tableTop.castShadow = true;
-  tableGroup.add(tableTop);
-
-  const tableBase = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.40, 0.72, 8), darkOakMat);
-  tableBase.position.y = 0.36;
-  tableGroup.add(tableBase);
-
-  // Gran Pliego de Acuerdo Colectivo con 2 sellos de cera
-  const treaty = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.015, 0.55), parchmentMat);
-  treaty.position.set(0, 0.81, 0);
-  tableGroup.add(treaty);
-
-  const sealRed = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 8), redMat);
-  sealRed.position.set(-0.18, 0.825, 0.15);
-  tableGroup.add(sealRed);
-
-  const sealGold = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 8), brassMat);
-  sealGold.position.set(0.18, 0.825, 0.15);
-  tableGroup.add(sealGold);
-
-  // 2 Plumas enfrentadas (Firma bilateral)
-  [-0.24, 0.24].forEach((qx, idx) => {
-    const quill = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.012, 0.22, 6), parchmentMat);
-    quill.rotation.z = (idx === 0 ? 0.4 : -0.4);
-    quill.position.set(qx, 0.89, -0.10);
-    tableGroup.add(quill);
-  });
-
-  // 4 Sillas de madera con respaldo alrededor de la mesa
-  for (let i = 0; i < 4; i++) {
-    const ang = (i / 4) * Math.PI * 2 + Math.PI / 4;
-    const chair = new THREE.Group();
-    chair.position.set(Math.sin(ang) * 1.55, 0, Math.cos(ang) * 1.55);
-    chair.rotation.y = ang + Math.PI;
-
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.40), darkOakMat);
-    seat.position.y = 0.44;
-    chair.add(seat);
-
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.05), darkOakMat);
-    back.position.set(0, 0.72, -0.18);
-    chair.add(back);
-
-    [[-0.18, -0.16], [0.18, -0.16], [-0.18, 0.16], [0.18, 0.16]].forEach(([cx, cz]) => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 0.05), darkOakMat);
-      leg.position.set(cx, 0.22, cz);
-      chair.add(leg);
-    });
-
-    tableGroup.add(chair);
-  }
-
-  g.add(tableGroup);
-
-  // 2. Pedestal con Escultura de Manos Unidas y Escudos Entrelazados
-  const monument = new THREE.Group();
-  monument.position.set(0, 0, -1.1);
-
-  const mBase = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.78, 0.35, 8), new THREE.MeshStandardMaterial({ color: 0x5e584f, roughness: 0.88 }));
-  mBase.position.y = 0.175;
-  monument.add(mBase);
-
-  // 2 Anillos entrelazados de latón (Pacto de Solidaridad)
-  [-0.14, 0.14].forEach(rx => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.038, 6, 20), brassMat);
-    ring.position.set(rx, 0.65, 0);
-    monument.add(ring);
-  });
-
-  g.add(monument);
-
-  return g;
-}
-
-// ── ESTACIÓN 13: BASTIÓN DE LA VICTORIA & GRADUACIÓN ──────────────────────────
-
-function createCastleVictoryMonument() {
-  const g = new THREE.Group();
-  const oakMat = new THREE.MeshStandardMaterial({ color: 0x462d18, roughness: 0.82 });
-  const darkOakMat = new THREE.MeshStandardMaterial({ color: 0x301e10, roughness: 0.86 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4ac0d, metalness: 0.88, roughness: 0.24 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: 0x2b3038, metalness: 0.75, roughness: 0.35 });
-  const redCarpetMat = new THREE.MeshStandardMaterial({ color: 0xcc092f, roughness: 0.6 });
-  const parchmentMat = new THREE.MeshStandardMaterial({ color: 0xf4ecd8, roughness: 0.85 });
-
-  // 1. Alfombra Ceremonial Roja que conduce al Castillo
-  const carpet = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.02, 4.5), redCarpetMat);
-  carpet.position.set(0, 0.01, 1.2);
-  carpet.receiveShadow = true;
-  g.add(carpet);
-
-  // Ribetes dorados de la alfombra
-  [-0.80, 0.80].forEach(x => {
-    const goldTrim = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.025, 4.5), brassMat);
-    goldTrim.position.set(x, 0.012, 1.2);
-    g.add(goldTrim);
-  });
-
-  // 2. Podio del Gran Orador con el Diploma de Graduación
-  const podium = new THREE.Group();
-  podium.position.set(0, 0, -0.6);
-
-  const pBase = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 0.65), oakMat);
-  pBase.position.y = 0.475;
-  pBase.castShadow = true;
-  podium.add(pBase);
-
-  const pCloth = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.70, 0.03), redCarpetMat);
-  pCloth.position.set(0, 0.55, 0.335);
-  podium.add(pCloth);
-
-  // Gran Diploma de Graduación con lazo escarlata
-  const diploma = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.03, 0.46), parchmentMat);
-  diploma.position.set(0, 0.98, 0.05);
-  podium.add(diploma);
-
-  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.01, 0.08), redCarpetMat);
-  ribbon.position.set(0, 1.00, 0.05);
-  podium.add(ribbon);
-
-  // Gran Llave Dorada del Reino
-  const keyStem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 8), brassMat);
-  keyStem.rotation.z = Math.PI / 2;
-  keyStem.position.set(0, 1.05, 0.05);
-  podium.add(keyStem);
-
-  const keyRing = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 16), brassMat);
-  keyRing.position.set(-0.16, 1.05, 0.05);
-  podium.add(keyRing);
-
-  g.add(podium);
-
-  // 3. Mesa de Banquete de Victoria con Gran Trofeo Dorado
-  const banquet = new THREE.Group();
-  banquet.position.set(1.85, 0, 0.5);
-
-  const bTable = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.08, 1.8), oakMat);
-  bTable.position.y = 0.72;
-  bTable.castShadow = true;
-  banquet.add(bTable);
-
-  [[-0.36, -0.80], [0.36, -0.80], [-0.36, 0.80], [0.36, 0.80]].forEach(([x, z]) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.72, 0.08), darkOakMat);
-    leg.position.set(x, 0.36, z);
-    banquet.add(leg);
-  });
-
-  // Gran Trofeo Dorado de la Victoria
-  const trophy = new THREE.Group();
-  trophy.position.set(0, 0.76, 0);
-  const trBase = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.14, 0.06, 12), brassMat);
-  trophy.add(trBase);
-  const trStem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 0.16, 8), brassMat);
-  trStem.position.y = 0.11;
-  trophy.add(trStem);
-  const trCup = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.08, 0.22, 12), brassMat);
-  trCup.position.y = 0.28;
-  trophy.add(trCup);
-  banquet.add(trophy);
-
-  g.add(banquet);
-
-  // 4. Braseros de Victoria con grandes llamas
-  [-1.6, 1.6].forEach(bx => {
-    const brazier = new THREE.Group();
-    brazier.position.set(bx, 0, -1.2);
-
-    const bStand = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.85, 8), ironMat);
-    bStand.position.y = 0.425;
-    brazier.add(bStand);
-
-    const bBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.16, 0.20, 8), ironMat);
-    bBowl.position.y = 0.95;
-    brazier.add(bBowl);
-
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.60, 6), new THREE.MeshStandardMaterial({ color: 0xffa726, emissive: 0xff4400, emissiveIntensity: 3.2 }));
-    flame.position.y = 1.30;
-    brazier.add(flame);
-
-    const bLight = new THREE.PointLight(0xff7700, 2.8, 6.0);
-    bLight.position.set(0, 1.4, 0);
-    brazier.add(bLight);
-
-    g.add(brazier);
-  });
-
-  return g;
-}
-
-function createCobblestoneTexture() {
-  const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 512;
-  const ctx = c.getContext('2d');
-
-  ctx.fillStyle = '#7a7263';
-  ctx.fillRect(0, 0, 512, 512);
-
-  ctx.strokeStyle = '#4e473b';
-  ctx.lineWidth = 3;
-  for (let y = 0; y < 512; y += 32) {
-    const shift = (y % 64 === 0) ? 0 : 16;
-    for (let x = -16; x < 528; x += 32) {
-      ctx.fillStyle = ((x + y) % 64 === 0) ? '#b5a995' : ((x + y) % 96 === 0) ? '#a09481' : '#8e8371';
-      ctx.beginPath();
-      ctx.roundRect(x + shift + 2, y + 2, 28, 28, 6);
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(4, 4);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 // ── Checkpoint Builders (Richly Dressed Environmental Outposts) ───────────────
 
 // ── Escenografia tematica de cada estacion ───────────────────────────────────
@@ -2767,220 +541,204 @@ function createCobblestoneTexture() {
 // Formato: [modelo, altura real (m), x, z, giro, elevacion sobre otro objeto, opciones]
 // Ningun modelo se repite entre estaciones.
 const STATION_SETS = {
-  // 01 Recepcion & Kit de Expedicion: puerta del reino y entrega del equipo del expedicionario
+  // 01 Equipa a tu personaje · Las puertas del reino: puerta principal y entrega del equipo del personal interno
   1: [
-    [ASSETS.polyfork.villageGatehouse, 6.8, 0, -8.6, 0],
+    [ASSETS.polyfork.villageGatehouse, 7.0, 0, -9.0, 0],
     [ASSETS.polyfork.armourStand, 1.85, -3.0, -4.9, 0.35],
-    [ASSETS.polyfork.saddleRack, 1.35, -4.6, -4.2, 0.7],
-    [ASSETS.polyfork.adventurerBackpack, 0.6, -1.75, -3.75, 0.3],
-    [ASSETS.polyfork.kiteShield, 0.95, -0.95, -4.5, 0.1],
-    [ASSETS.polyfork.timberCrate, 0.7, 2.3, -4.2, -0.2],
-    [ASSETS.polyfork.timberCrate, 0.55, 2.3, -4.2, 0.45, 0.7],
-    [ASSETS.polyfork.timberCrate, 0.6, 3.3, -3.9, 0.35],
-    [ASSETS.polyfork.fourWheelWagon, 1.8, 4.6, -6.0, 1.57],
-    [ASSETS.polyfork.saddledHorse, 2.0, 6.6, -4.2, -1.57]
+    [ASSETS.polyfork.saddleRack, 1.35, -4.6, -4.4, 0.7],
+    [ASSETS.polyfork.adventurerBackpack, 0.65, -1.7, -3.9, 0.3],
+    [ASSETS.polyfork.kiteShield, 0.95, -0.9, -4.6, 0.1],
+    [ASSETS.polyfork.timberCrate, 0.7, 2.4, -4.3, -0.2],
+    [ASSETS.polyfork.timberCrate, 0.55, 2.4, -4.3, 0.45, 0.7],
+    [ASSETS.polyfork.fourWheelWagon, 1.8, 4.8, -6.2, 1.57],
+    [ASSETS.polyfork.lampPost, 3.1, -5.4, -6.6, 0],
+    [ASSETS.polyfork.lampPost, 3.1, 5.4, -7.8, 0]
   ],
-  // 02 Pacto & Beneficios: casa del notario, libro de registro y arcon de prestaciones
+  // 02 Consigue tu primer equipamiento · La aldea de los aprendices: recepcion de becarios y primer equipamiento
   2: [
-    [ASSETS.polyfork.gabledFarmhouse, 6.2, 0, -9.6, 0],
-    [ASSETS.polyfork.chainedBookLectern, 1.3, -1.6, -4.8, 0.35],
-    [ASSETS.polyfork.ironStrongbox, 0.6, 2.0, -4.6, -0.3],
-    [ASSETS.polyfork.spellScroll, 0.06, 1.8, -4.6, 0.25, 0.6],
-    [ASSETS.polyfork.tableCandleLantern, 0.28, 2.35, -4.6, 0, 0.6],
-    [ASSETS.polyfork.cirioStand, 1.7, -1.4, -6.6, 0],
-    [ASSETS.polyfork.cirioStand, 1.7, 1.4, -6.6, 0],
-    [ASSETS.polyfork.flowerBed, 0.4, -4.6, -5.8, 0.2],
-    [ASSETS.polyfork.flowerBed, 0.4, 4.6, -5.8, -0.2]
+    [ASSETS.polyfork.thatchedCottage, 5.5, -2.4, -9.6, 0.15],
+    [ASSETS.polyfork.openStable, 4.4, 4.6, -9.8, -0.3],
+    [ASSETS.polyfork.woodenCart, 1.35, 2.2, -5.2, -0.5],
+    [ASSETS.polyfork.woodenCrate, 0.65, -0.4, -4.6, 0.25],
+    [ASSETS.polyfork.woodenCrate, 0.55, -0.4, -4.6, 0.85, 0.65],
+    [ASSETS.polyfork.wovenBasket, 0.45, -1.5, -4.3, 0],
+    [ASSETS.polyfork.signpost, 2.2, -4.8, -5.0, 0.45],
+    [ASSETS.polyfork.woodenFence, 1.1, 5.2, -6.2, -0.4]
   ],
-  // 03 Hoy Comienza tu Historia: campamento de la compania, mesa de consejo con el mapa de la jornada
+  // 03 Firma el pergamino · La camara de los pactos: firma del contrato, tramites, nomina y beneficios
   3: [
-    [ASSETS.polyfork.canvasWallTent, 3.4, 0, -8.4, 0],
-    [ASSETS.polyfork.canvasRidgeTent, 1.6, -4.9, -8.6, 0.4],
-    [ASSETS.polyfork.soldiersTent, 2.4, 5.4, -9.6, -0.4],
-    [ASSETS.polyfork.drapedBanquetTable, 0.78, 0, -4.9, 0],
-    [ASSETS.polyfork.campaignMapScroll, 0.06, 0, -4.9, 0.3, 0.78],
-    [ASSETS.polyfork.commanderStool, 0.5, -1.25, -4.9, 1.57],
-    [ASSETS.polyfork.commanderStool, 0.5, 1.25, -4.9, -1.57],
-    [ASSETS.polyfork.commanderStool, 0.5, 0, -6.05, 0],
-    [ASSETS.polyfork.stoneCampfire, 0.9, 4.4, -4.8, 0],
-    [ASSETS.polyfork.splitLogBench, 0.45, 4.4, -6.0, 0],
-    [ASSETS.polyfork.splitLogBench, 0.45, 5.7, -4.6, 1.57],
-    [ASSETS.polyfork.torchStake, 1.6, -2.2, -6.7, 0],
-    [ASSETS.polyfork.torchStake, 1.6, 2.2, -6.7, 0]
+    [ASSETS.polyfork.gabledFarmhouse, 6.2, 0, -9.6, 0],
+    [ASSETS.polyfork.chainedBookLectern, 1.35, -1.5, -4.9, 0.3],
+    [ASSETS.polyfork.ironStrongbox, 0.65, 1.9, -4.7, -0.3],
+    [ASSETS.polyfork.spellScroll, 0.08, 1.75, -4.7, 0.25, 0.65],
+    [ASSETS.polyfork.tableCandleLantern, 0.30, 2.25, -4.7, 0, 0.65]
   ],
-  // 04 Conoce de que Formas Parte: sede del reino, estandartes de las dos casas aliadas y su historia
+  // 04 Descubre el origen del reino · El salon de las leyendas: historia de Bradescard, bienvenida y agenda
   4: [
-    [ASSETS.polyfork.villageHall, 8.0, 0, -10.8, 0],
-    [ASSETS.polyfork.factionBanner, 4.0, -2.9, -6.3, 0.15],
-    [ASSETS.polyfork.factionBanner, 4.0, 2.9, -6.3, -0.15],
-    [ASSETS.polyfork.heaterShield, 0.85, -2.9, -5.3, 0.2],
-    [ASSETS.polyfork.towerShield, 1.4, 2.9, -5.3, -0.2],
-    [ASSETS.polyfork.standingKnightStatue, 2.6, 0, -5.6, 0],
-    [ASSETS.polyfork.signpost, 2.2, -5.4, -4.4, 0.5],
-    [ASSETS.polyfork.flowerPlanter, 0.45, -5.4, -7.0, 0],
-    [ASSETS.polyfork.flowerPlanter, 0.45, 5.4, -7.0, 0]
+    [ASSETS.polyfork.villageHall, 8.2, 0, -10.8, 0],
+    [ASSETS.polyfork.factionBanner, 4.0, -3.4, -6.6, 0.15],
+    [ASSETS.polyfork.factionBanner, 4.0, 3.4, -6.6, -0.15],
+    [ASSETS.polyfork.heaterShield, 0.9, -3.4, -5.5, 0.2],
+    [ASSETS.polyfork.drapedBanquetTable, 0.78, 0.2, -5.0, 0],
+    [ASSETS.polyfork.campaignMapScroll, 0.07, 0.2, -5.0, 0.25, 0.78],
+    [ASSETS.polyfork.commanderStool, 0.5, -1.1, -5.0, 1.57],
+    [ASSETS.polyfork.commanderStool, 0.5, 1.5, -5.0, -1.57],
+    [ASSETS.polyfork.commanderStool, 0.5, 0.2, -6.15, 0]
   ],
-  // 05 Nos Cuidamos: torre vigia, empalizada con puerta de control de acceso y brigada contra fuego
+  // 05 Desbloquea el mapa · La ciudadela: Humand, recorrido por instalaciones y comedor
   5: [
-    [ASSETS.polyfork.watchtower, 8.5, -5.3, -8.8, 0.25],
-    [ASSETS.polyfork.palisadeWall, 2.8, 0.4, -9.2, 0],
-    [ASSETS.polyfork.woodenGate, 1.8, 3.0, -9.2, 0],
-    [ASSETS.polyfork.palisadeWall, 2.8, 5.6, -9.2, 0],
-    [ASSETS.polyfork.quenchBarrel, 0.75, -1.6, -4.9, 0],
-    [ASSETS.polyfork.teokeBucket, 0.45, -0.8, -4.4, 0],
-    [ASSETS.polyfork.teokeBucket, 0.45, -2.4, -4.3, 0.6],
-    [ASSETS.polyfork.spearRack, 1.6, -3.0, -5.5, 0.5],
-    [ASSETS.polyfork.tateShield, 1.5, 4.8, -5.6, -0.3],
-    [ASSETS.polyfork.farmDog, 0.65, 2.0, -4.6, -0.8]
+    [ASSETS.polyfork.twoStoryHouse, 7.8, -2.4, -11.0, 0.12],
+    [ASSETS.polyfork.marketDrumTower, 8.4, 4.8, -10.6, -0.25],
+    [ASSETS.polyfork.campNoticeBoard, 2.1, -4.6, -6.0, 0.45],
+    [ASSETS.polyfork.timberTrestleTable, 0.78, -1.2, -4.9, 0.08],
+    [ASSETS.polyfork.breadLoaf, 0.14, -1.6, -4.9, 0.3, 0.78],
+    [ASSETS.polyfork.cheeseWedge, 0.12, -0.8, -4.85, 0, 0.78],
+    [ASSETS.polyfork.clayBreadOven, 1.7, 2.8, -6.2, -0.5],
+    [ASSETS.polyfork.villageWell, 2.4, 1.2, -7.2, 0.2]
   ],
-  // 06 Pausa de Recarga: cabana de descanso, pozo, tetera al fuego, hamaca y pastoreo
+  // 06 Guarda tu progreso · La hoguera: pausa de descanso y punto de guardado alrededor del fuego
   6: [
-    [ASSETS.polyfork.thatchedCottage, 5.4, 0, -9.4, 0],
-    [ASSETS.polyfork.roofedWell, 2.6, -4.9, -6.3, 0.4],
-    [ASSETS.polyfork.campfireCookTripod, 1.4, 0, -6.2, 0],
-    [ASSETS.polyfork.woolRug, 0.02, 0, -4.4, 1.57],
-    [ASSETS.polyfork.hearthLogBench, 0.45, -2.3, -5.0, 0.6],
-    [ASSETS.polyfork.hearthLogBench, 0.45, 2.3, -5.0, -0.6],
-    [ASSETS.polyfork.hammock, 1.5, 5.4, -6.2, -0.5],
-    [ASSETS.polyfork.haystack, 1.7, 6.3, -9.0, 0],
-    [ASSETS.polyfork.sheep, 1.0, 6.0, -3.9, -2.4]
+    [ASSETS.polyfork.canvasWallTent, 3.6, -3.4, -9.4, 0.25],
+    [ASSETS.polyfork.canvasRidgeTent, 1.8, 3.6, -9.6, -0.35],
+    [ASSETS.polyfork.stoneCampfire, 0.95, 0, -5.4, 0],
+    [ASSETS.polyfork.campfireCookTripod, 1.45, 0, -5.4, 0.3],
+    [ASSETS.polyfork.hearthLogBench, 0.45, -2.2, -5.2, 0.6],
+    [ASSETS.polyfork.hearthLogBench, 0.45, 2.2, -5.2, -0.6],
+    [ASSETS.polyfork.splitLogBench, 0.45, 0, -7.1, 0],
+    [ASSETS.polyfork.woolRug, 0.02, 0, -4.0, 1.57],
+    [ASSETS.polyfork.hammock, 1.5, 5.0, -6.2, -0.5]
   ],
-  // 07 Humand & Comedor: refectorio, tablon de registro de entradas, cocina comunal y gallinero
+  // 07 Activa tu escudo · El bastion de la proteccion: Proteccion Civil, gestion documental, riesgos y vestimenta
   7: [
-    [ASSETS.polyfork.timberBarn, 6.0, 0, -11.2, 0],
-    [ASSETS.polyfork.campNoticeBoard, 2.1, -4.9, -6.9, 0.45],
-    [ASSETS.polyfork.timberTrestleTable, 0.78, -2.3, -5.0, 0.1],
-    [ASSETS.polyfork.breadLoaf, 0.14, -2.7, -5.0, 0.3, 0.78],
-    [ASSETS.polyfork.cheeseWedge, 0.12, -1.9, -4.95, 0, 0.78],
-    [ASSETS.polyfork.basketOfProduce, 0.5, -4.4, -4.6, 0],
-    [ASSETS.polyfork.cauldronOnCoals, 1.6, 2.4, -5.3, -0.2],
-    [ASSETS.polyfork.clayBreadOven, 1.7, 4.7, -6.6, -0.6],
-    [ASSETS.polyfork.grainSack, 0.7, 5.7, -4.7, 0],
-    [ASSETS.polyfork.hempGrainSack, 0.8, 6.5, -5.2, 0.4],
-    [ASSETS.polyfork.chickenCoop, 2.0, -6.5, -9.6, 0.6],
-    [ASSETS.polyfork.villageChicken, 0.4, -5.0, -5.8, 0.8],
-    [ASSETS.polyfork.villageChicken, 0.4, -5.8, -5.2, -1.2]
+    [ASSETS.polyfork.wallWatchtower, 8.0, -5.2, -9.4, 0.25],
+    [ASSETS.polyfork.palisadeWall, 2.8, 0.2, -9.6, 0],
+    [ASSETS.polyfork.woodenGate, 1.9, 2.8, -9.6, 0],
+    [ASSETS.polyfork.palisadeWall, 2.8, 5.4, -9.6, 0],
+    [ASSETS.polyfork.stiltedGranary, 5.0, -0.6, -12.6, 0],
+    [ASSETS.polyfork.tateShield, 1.5, -2.6, -5.2, 0.3],
+    [ASSETS.polyfork.towerShield, 1.4, 3.8, -5.2, -0.3],
+    [ASSETS.polyfork.quenchBarrel, 0.78, -1.1, -4.9, 0],
+    [ASSETS.polyfork.teokeBucket, 0.45, -0.3, -4.4, 0],
+    [ASSETS.polyfork.archiveChest, 0.65, 1.6, -5.0, -0.25],
+    [ASSETS.polyfork.campaignJournal, 0.06, 1.6, -5.0, 0.2, 0.65]
   ],
-  // 08 Tarjeta Cosmos: casa del gremio de mercaderes, puestos con convenios y tesoro de privilegios
+  // 08 Recarga tu vida · La tienda de pociones: Tarjeta Cosmos y Beneficios+ (alquimia, pociones y privilegios)
   8: [
-    [ASSETS.polyfork.twoStoryHouse, 7.6, 0, -11.2, 0],
-    [ASSETS.polyfork.marketStall, 2.4, -4.7, -5.8, 0.45],
-    [ASSETS.polyfork.marketStall, 2.4, 4.7, -5.8, -0.45],
-    [ASSETS.polyfork.overflowingChest, 1.1, 0, -5.6, 0],
-    [ASSETS.polyfork.coinHoard, 0.3, -1.25, -4.8, 0],
-    [ASSETS.polyfork.bullionBundle, 0.33, 1.25, -4.9, -0.3],
-    [ASSETS.polyfork.coinPouch, 0.34, 0.75, -4.4, 0],
-    [ASSETS.polyfork.jewelCasket, 0.35, -0.6, -4.25, 0.4],
-    [ASSETS.polyfork.goldCoinStack, 0.14, 1.65, -4.5, 0],
-    [ASSETS.polyfork.goldIngot, 0.08, 1.95, -4.85, 0.5],
-    [ASSETS.polyfork.spilledCoinPile, 0.08, -1.85, -4.4, 0],
-    [ASSETS.polyfork.villagerNpc, 1.72, -3.6, -4.1, 0.45]
+    [ASSETS.polyfork.stageAndFreightOffice, 6.4, 0, -10.4, 0],
+    [ASSETS.polyfork.hangingShopSign, 2.2, -3.6, -7.0, 0.35],
+    [ASSETS.polyfork.alchemyWorkbench, 1.55, -1.9, -5.2, 0.2],
+    [ASSETS.polyfork.bubblingTripodCauldron, 1.55, 1.7, -5.3, -0.2],
+    [ASSETS.polyfork.marketStall, 2.4, -4.9, -6.4, 0.45],
+    [ASSETS.polyfork.marketStall, 2.4, 4.9, -6.4, -0.45],
+    [ASSETS.polyfork.clayStoragePot, 0.55, -3.2, -4.8, 0],
+    [ASSETS.polyfork.clayStoragePot, 0.50, 3.0, -4.9, 1.4],
+    [ASSETS.polyfork.overflowingChest, 1.0, 0, -5.8, 0],
+    [ASSETS.polyfork.jewelCasket, 0.35, -0.6, -4.5, 0.4],
+    [ASSETS.polyfork.coinPouch, 0.34, 0.6, -4.5, 0]
   ],
-  // 09 Cultura & Comunicacion Interna: torre de senales, pregonero con campana y palomas mensajeras
+  // 09 Descubre el emblema del reino · El corazon del reino: Talento y Cultura (emblema oficial + braseros + muro cultural)
   9: [
-    [ASSETS.polyfork.signalBeaconTower, 9.0, -4.3, -9.0, 0.2],
-    [ASSETS.polyfork.oakBarrel, 0.95, 0.8, -5.0, 0],
-    [ASSETS.polyfork.handBell, 0.35, 0.8, -5.0, 0.4, 0.95],
-    [ASSETS.polyfork.pigeon, 0.3, 2.0, -4.5, -0.5],
-    [ASSETS.polyfork.pigeon, 0.3, 2.5, -5.1, 1.2],
-    [ASSETS.polyfork.pigeon, 0.3, 1.6, -5.6, 2.4],
-    [ASSETS.polyfork.trailSignpost, 2.0, 4.9, -4.8, -0.4],
-    [ASSETS.polyfork.standingBrazier, 1.1, -1.5, -7.0, 0],
-    [ASSETS.polyfork.standingBrazier, 1.1, -7.1, -6.8, 0],
-    [ASSETS.polyfork.woodenCart, 1.4, 5.0, -7.0, -0.8],
-    [ASSETS.polyfork.packMule, 1.5, 2.1, -7.9, -1.3]
+    [ASSETS.polyfork.tieredBellTower, 9.2, 0, -10.8, 0],
+    [ASSETS.polyfork.standingBrazier, 1.15, -2.6, -5.6, 0],
+    [ASSETS.polyfork.standingBrazier, 1.15, 2.6, -5.6, 0],
+    [ASSETS.polyfork.noticeboardWallRun, 2.3, 4.6, -6.8, -0.45],
+    [ASSETS.polyfork.flowerBed, 0.45, -4.4, -5.8, 0.25],
+    [ASSETS.polyfork.flowerBed, 0.45, 4.4, -5.0, -0.25]
   ],
-  // 10 E-Learning & Academia: casa de los sabios, claustro con arcos y biblioteca
+  // 10 Conoce a tu clan · La casa del gremio: bienvenida del lider y companeros en el salon del gremio
   10: [
-    [ASSETS.polyfork.stoneFarmhouse, 7.5, 0, -10.0, 0],
-    [ASSETS.polyfork.colonnadeRun, 3.4, -4.9, -7.8, 0.35],
-    [ASSETS.polyfork.colonnadeRun, 3.4, 4.9, -7.8, -0.35],
+    [ASSETS.polyfork.governorAudienceHall, 7.8, 0, -10.8, 0],
+    [ASSETS.polyfork.hangingSignboard, 1.9, 4.8, -6.6, -0.3],
+    [ASSETS.polyfork.flameBrazier, 0.9, 0, -5.6, 0],
+    [ASSETS.polyfork.plankBench, 0.45, -2.0, -5.6, 1.57],
+    [ASSETS.polyfork.plankBench, 0.45, 2.0, -5.6, 1.57],
+    [ASSETS.polyfork.woodenBarrelTall, 0.95, -5.0, -6.4, 0],
+    [ASSETS.polyfork.polyforkBarrel, 0.92, -4.0, -7.0, 0.5],
+    [ASSETS.polyfork.trophyCabinet, 2.0, 3.4, -6.8, -0.4]
+  ],
+  // 11 Recupera tu energia · La taberna: comida y convivencia en la taberna medieval
+  11: [
+    [ASSETS.polyfork.villageTavern, 7.4, 0, -10.6, 0],
+    [ASSETS.polyfork.heavyTimberPicnicTable, 0.8, -0.4, -5.2, 0],
+    [ASSETS.polyfork.roastMeat, 0.22, -0.9, -5.2, 0.3, 0.8],
+    [ASSETS.polyfork.rusticPie, 0.12, 0.1, -5.2, 0, 0.8],
+    [ASSETS.polyfork.wineJug, 0.28, -0.4, -5.45, 0, 0.8],
+    [ASSETS.polyfork.paintedTavernaChair, 0.9, -2.1, -5.2, 1.57],
+    [ASSETS.polyfork.paintedTavernaChair, 0.9, 1.3, -5.2, -1.57],
+    [ASSETS.polyfork.cauldronOnCoals, 1.5, 3.4, -5.8, -0.2]
+  ],
+  // 12 Forma tu alianza · La arena de desafios: dinamica grupal en la arena de torneo
+  12: [
+    [ASSETS.polyfork.carvedRoostDais, 3.8, 0, -10.2, 0],
+    [ASSETS.polyfork.soldiersTent, 2.6, -5.2, -9.4, 0.4],
+    [ASSETS.polyfork.palisadeFenceSection, 2.0, -5.2, -6.4, 0.55],
+    [ASSETS.polyfork.palisadeFenceSection, 2.0, 5.2, -6.4, -0.55],
+    [ASSETS.polyfork.archeryTarget, 1.55, -3.2, -5.4, 0.4],
+    [ASSETS.polyfork.archeryTarget, 1.55, 3.2, -5.4, -0.4],
+    [ASSETS.polyfork.weaponRack, 1.65, 4.8, -8.6, -0.45],
+    [ASSETS.polyfork.trophyPlinth, 1.3, 0, -5.2, 0],
+    [ASSETS.polyfork.greatsword, 1.4, -1.4, -4.8, 0.3],
+    [ASSETS.polyfork.warHammer, 1.1, 1.4, -4.8, -0.3],
+    [ASSETS.polyfork.torchStake, 1.7, -2.4, -7.2, 0],
+    [ASSETS.polyfork.torchStake, 1.7, 2.4, -7.2, 0]
+  ],
+  // 13 Protege el reino · La torre de vigilancia: Equipos AUTONO, etica, fraude y riesgos
+  13: [
+    [ASSETS.polyfork.watchtower, 9.2, -3.2, -9.8, 0.2],
+    [ASSETS.polyfork.signalBeaconTower, 8.6, 4.2, -10.0, -0.2],
+    [ASSETS.polyfork.stoneAltar, 1.0, 0.4, -5.2, 0],
+    [ASSETS.polyfork.goldBalanceScale, 0.55, 0.4, -5.2, 0, 1.0],
+    [ASSETS.polyfork.spearRack, 1.65, -3.4, -5.4, 0.4],
+    [ASSETS.polyfork.pitchTorch, 1.6, -1.4, -6.4, 0],
+    [ASSETS.polyfork.pitchTorch, 1.6, 2.2, -6.4, 0],
+    [ASSETS.polyfork.lowStoneWall, 0.95, -5.6, -6.6, 0.5],
+    [ASSETS.polyfork.lowStoneWall, 0.95, 5.6, -6.6, -0.5]
+  ],
+  // 14 Desbloquea habilidades · La academia de sabios: capacitacion, claustro y biblioteca
+  14: [
+    [ASSETS.polyfork.stoneFarmhouse, 7.5, 0, -10.2, 0],
+    [ASSETS.polyfork.colonnadeRun, 3.4, -5.0, -7.8, 0.35],
+    [ASSETS.polyfork.colonnadeRun, 3.4, 5.0, -7.8, -0.35],
     [ASSETS.polyfork.alcoveBookcase, 2.2, -2.6, -6.8, 0.2],
     [ASSETS.polyfork.alcoveBookcase, 2.2, 2.6, -6.8, -0.2],
-    [ASSETS.polyfork.scrollRack, 1.8, -4.7, -5.2, 0.6],
-    [ASSETS.polyfork.spellbook, 0.12, -4.7, -5.2, 0.6, 1.8]
+    [ASSETS.polyfork.bookshelf, 1.9, 4.6, -5.2, -0.5],
+    [ASSETS.polyfork.scrollRack, 1.8, -4.6, -5.2, 0.6],
+    [ASSETS.polyfork.spellbook, 0.14, -4.6, -5.2, 0.6, 1.8],
+    [ASSETS.polyfork.lecturerPodium, 1.25, 0, -5.0, 0]
   ],
-  // 11 Gestor Documental: granero-archivo elevado, arcon de expedientes y tinajas de pergaminos
-  11: [
-    [ASSETS.polyfork.stiltedGranary, 5.2, 0, -9.2, 0],
-    [ASSETS.polyfork.archiveChest, 0.65, -1.6, -5.2, 0.25],
-    [ASSETS.polyfork.farmLantern, 0.35, -1.95, -5.2, 0, 0.65],
-    [ASSETS.polyfork.campaignJournal, 0.05, -1.35, -5.15, 0.3, 0.65],
-    [ASSETS.polyfork.clayStoragePot, 0.55, 1.3, -5.4, 0],
-    [ASSETS.polyfork.clayStoragePot, 0.5, 1.9, -5.0, 0.8],
-    [ASSETS.polyfork.clayStoragePot, 0.55, 1.6, -6.0, 2.0],
-    [ASSETS.polyfork.woodenCrate, 0.65, -3.9, -6.0, 0.3],
-    [ASSETS.polyfork.woodenCrate, 0.55, -3.9, -6.0, 0.9, 0.65],
-    [ASSETS.polyfork.wovenBasket, 0.4, -2.9, -4.6, 0],
-    [ASSETS.polyfork.wheelbarrow, 0.9, 4.5, -5.6, -0.6]
-  ],
-  // 12 Tu Equipo te Estaba Esperando: taberna de la compania, brasero de reunion y bancas largas
-  12: [
-    [ASSETS.polyfork.villageTavern, 7.0, 0, -10.4, 0],
-    [ASSETS.polyfork.hangingSignboard, 1.9, 4.9, -6.6, -0.3],
-    [ASSETS.polyfork.flameBrazier, 0.85, 0, -5.6, 0],
-    [ASSETS.polyfork.plankBench, 0.45, -1.8, -5.6, 1.57],
-    [ASSETS.polyfork.plankBench, 0.45, 1.8, -5.6, 1.57],
-    [ASSETS.polyfork.woodenBarrelTall, 0.95, -5.2, -6.4, 0],
-    [ASSETS.polyfork.polyforkBarrel, 0.92, -4.15, -7.05, 0.5],
-    [ASSETS.polyfork.polyforkBarrel, 0.92, -6.15, -7.5, 1.1]
-  ],
-  // 13 Almuerzo en Equipo: molino y mesa larga de banquete al aire libre
-  13: [
-    [ASSETS.polyfork.windmill, 9.0, -5.3, -10.4, 0.3],
-    [ASSETS.polyfork.heavyTimberPicnicTable, 0.8, 0, -5.2, 0],
-    [ASSETS.polyfork.roastMeat, 0.22, -0.5, -5.2, 0.3, 0.8],
-    [ASSETS.polyfork.rusticPie, 0.1, 0.5, -5.2, 0, 0.8],
-    [ASSETS.polyfork.wineJug, 0.26, 0, -5.45, 0, 0.8],
-    [ASSETS.polyfork.grapes, 0.2, -0.2, -4.95, 0, 0.8],
-    [ASSETS.polyfork.goblet, 0.18, -0.95, -5.0, 0, 0.8],
-    [ASSETS.polyfork.goblet, 0.18, 0.95, -5.0, 0, 0.8],
-    [ASSETS.polyfork.goblet, 0.18, 0.3, -5.4, 0, 0.8],
-    [ASSETS.polyfork.countryWell, 2.1, 4.7, -7.6, -0.4],
-    [ASSETS.polyfork.milkChurnStand, 1.1, -4.3, -6.1, 0.4],
-    [ASSETS.polyfork.goat, 0.9, 5.7, -4.8, -2.0]
-  ],
-  // 14 Voz del Cliente (NPS): taller artesano donde se mide la calidad; el cliente da en el blanco
-  14: [
-    [ASSETS.polyfork.blacksmithForge, 3.9, 3.3, -9.0, -0.2],
-    [ASSETS.polyfork.blacksmithShop, 4.6, -3.9, -9.4, 0.3],
-    [ASSETS.polyfork.anvil, 0.8, 0.4, -5.4, 0.3],
-    [ASSETS.polyfork.greatHelm, 0.32, 0.4, -5.4, 0.5, 0.8],
-    [ASSETS.polyfork.leatherBellows, 1.6, 2.6, -5.6, -0.4],
-    [ASSETS.polyfork.firewoodStack, 0.8, 6.1, -5.8, -0.3],
-    [ASSETS.polyfork.plankTrough, 0.55, 4.3, -4.8, -0.2],
-    [ASSETS.polyfork.archeryTarget, 1.5, -4.7, -5.2, 0.5],
-    [ASSETS.polyfork.farmerNpc, 1.72, -1.8, -4.6, 0.6]
-  ],
-  // 15 Pilares Normativos & Etica: santuario, trono de justicia y balanza de la rectitud
+  // 15 Descubre la voz del cliente · El oraculo de las voces: introduccion al NPS en el santuario del oraculo
   15: [
-    [ASSETS.polyfork.stoneChapel, 8.0, 0, -10.4, 0],
-    [ASSETS.polyfork.rulersThrone, 2.6, 0, -5.9, 0],
-    [ASSETS.polyfork.stoneAltar, 1.0, -2.9, -5.0, 0.35],
-    [ASSETS.polyfork.goldBalanceScale, 0.5, -2.9, -5.0, 0.35, 1.0],
-    [ASSETS.polyfork.carvedEffigy, 0.8, 2.9, -5.0, -0.35],
-    [ASSETS.polyfork.candleSpikeCluster, 0.45, -1.6, -6.6, 0],
-    [ASSETS.polyfork.candleSpikeCluster, 0.45, 1.6, -6.6, 0],
-    [ASSETS.polyfork.lowStoneWall, 0.9, -5.5, -6.8, 0.5],
-    [ASSETS.polyfork.lowStoneWall, 0.9, 5.5, -6.8, -0.5]
+    [ASSETS.polyfork.stoneChapel, 8.2, 0, -10.6, 0],
+    [ASSETS.polyfork.divinationOrb, 1.65, 0, -5.2, 0],
+    [ASSETS.polyfork.brokenStoneColumn, 3.2, -4.4, -6.4, 0.3],
+    [ASSETS.polyfork.brokenStoneColumn, 2.6, 4.4, -6.4, -0.4],
+    [ASSETS.polyfork.brassCandelabra, 1.45, -2.2, -6.0, 0],
+    [ASSETS.polyfork.brassCandelabra, 1.45, 2.2, -6.0, 0],
+    [ASSETS.polyfork.candleSpikeCluster, 0.45, -1.3, -4.7, 0],
+    [ASSETS.polyfork.candleSpikeCluster, 0.45, 1.3, -4.7, 0]
   ],
-  // 16 Representacion & Sindicato: logia del gremio, tribuna de piedra, asamblea y oficios
+  // 16 Conoce a tus representantes · El consejo de los aliados: sindicato, mesa de dialogo y asamblea
   16: [
-    [ASSETS.polyfork.logCabin, 5.0, 0, -10.4, 0],
-    [ASSETS.polyfork.graniteBlock, 0.45, 0, -6.6, 0],
-    [ASSETS.polyfork.churchPew, 1.05, -1.3, -4.6, Math.PI],
-    [ASSETS.polyfork.churchPew, 1.05, 1.3, -4.6, Math.PI],
-    [ASSETS.polyfork.sawhorse, 1.0, 4.5, -5.4, -0.4],
-    [ASSETS.polyfork.horsePlough, 1.0, 6.0, -7.4, -0.9],
-    [ASSETS.polyfork.draftHorse, 2.0, 6.7, -9.6, -1.3],
-    [ASSETS.polyfork.saddleQuern, 0.6, -4.5, -5.6, 0.4],
-    [ASSETS.polyfork.choppingBlock, 0.85, -5.3, -4.8, 0]
+    [ASSETS.polyfork.logCabin, 5.4, 0, -10.4, 0],
+    [ASSETS.polyfork.rulersThrone, 2.4, 0, -6.8, 0],
+    [ASSETS.polyfork.fondaLongTable, 0.85, 0, -4.9, 0],
+    [ASSETS.polyfork.graniteBlock, 0.45, -3.4, -5.6, 0.3],
+    [ASSETS.polyfork.flowerPlanter, 0.45, -4.4, -7.2, 0],
+    [ASSETS.polyfork.flowerPlanter, 0.45, 4.4, -7.2, 0]
   ],
-  // 17 Cuentanos tu Historia: bastion de cierre, podio de honor, retrato y constancias
+  // 17 Desbloquea tu ruta · El sendero de los 90 dias: Ruta 90, posta del viajero, diligencia e hitos 30-60-90
   17: [
-    [ASSETS.polyfork.tupaTower, 5.5, -6.6, -11.4, 0],
-    [ASSETS.polyfork.tupaTower, 5.5, 6.6, -11.4, 0.8],
-    [ASSETS.polyfork.portcullis, 5.2, 0, -10.9, 0],
+    [ASSETS.polyfork.liveryStable, 5.8, -2.8, -10.4, 0.2],
+    [ASSETS.polyfork.windmill, 9.0, 4.6, -10.8, -0.25],
+    [ASSETS.polyfork.stagecoach, 2.3, 1.4, -5.8, -0.35],
+    [ASSETS.polyfork.trailSignpost, 2.2, -4.4, -4.8, 0.45],
+    [ASSETS.polyfork.terraceStoneStair, 1.6, -1.8, -5.4, 0.15]
+  ],
+  // 18 Nivel completado · El portal de la victoria: gran portal de cierre, podio de honor y corona
+  18: [
+    [ASSETS.polyfork.tupaTower, 5.8, -6.6, -11.4, 0],
+    [ASSETS.polyfork.tupaTower, 5.8, 6.6, -11.4, 0.8],
+    [ASSETS.polyfork.portcullis, 5.4, 0, -10.9, 0],
     [ASSETS.polyfork.churchNaveWall, 5.2, -2.7, -10.9, 0],
     [ASSETS.polyfork.churchNaveWall, 5.2, 2.7, -10.9, 0],
     [ASSETS.polyfork.wallTorch, 0.7, -2.7, -10.55, 0, 2.6],
@@ -2988,14 +746,12 @@ const STATION_SETS = {
     [ASSETS.polyfork.chestDais, 0.45, 0, -1.4, 0, 0, { podium: true }],
     [ASSETS.polyfork.chestDais, 0.31, -1.8, -0.9, 0, 0, { podium: true }],
     [ASSETS.polyfork.chestDais, 0.21, 1.8, -0.9, 0, 0, { podium: true }],
-    [ASSETS.polyfork.artEasel, 1.6, -4.4, -5.0, 0.6],
     [ASSETS.polyfork.legendaryChest, 0.95, 3.2, -5.2, -0.5],
-    [ASSETS.polyfork.crown, 0.22, 3.2, -5.2, -0.5, 0.95],
-    [ASSETS.polyfork.bardedHorse, 2.1, 6.4, -5.0, -2.0]
+    [ASSETS.polyfork.crown, 0.26, 3.2, -5.2, -0.5, 0.95]
   ]
 };
 
-// Posiciones del podio de campeones en la estacion 17 (deben coincidir con los estrados)
+// Posiciones del podio de campeones en la estacion 18 (deben coincidir con los estrados)
 const PODIUM_SLOTS = [
   { ox: 0.0, oz: -1.4, oy: 0.45, rotY: 0 },
   { ox: -1.8, oz: -0.9, oy: 0.31, rotY: 0.25 },
@@ -3015,7 +771,9 @@ export async function buildCheckpointStructure(mission, getTerrainY) {
 
   for (const entry of set) {
     const [path, height, lx, lz0, rotY = 0, lift = 0, opts = {}] = entry;
-    const inst = await instantiate(path, height, true);
+    // Solo edificios y piezas medianas/grandes proyectan sombra; micro-objetos (< 1.1m) ahorran pase de sombra
+    const shouldCastShadow = height >= 1.1;
+    const inst = await instantiate(path, height, shouldCastShadow);
     if (!inst) continue;
 
     // Huella real del modelo ya escalado (radio horizontal aproximado)
@@ -3063,12 +821,140 @@ export async function buildCheckpointStructure(mission, getTerrainY) {
     }
   }
 
+  // Detalles tematicos ultraligeros (cero PointLight) para reforzar la identidad de estaciones clave
+  const mId = Number(mission.id);
+  if (mId === 6) {
+    // 06 La hoguera: flama emisiva viva
+    const fw = stationLocalToWorld(mission, 0, -5.4);
+    const fy = getTerrainY(fw.x, fw.z);
+    const flameOuter = new THREE.Mesh(
+      new THREE.ConeGeometry(0.28, 0.72, 6),
+      new THREE.MeshBasicMaterial({ color: 0xff922b, transparent: true, opacity: 0.9 })
+    );
+    flameOuter.position.set(0, fy + 0.42, -5.4);
+    const flameInner = new THREE.Mesh(
+      new THREE.ConeGeometry(0.16, 0.48, 5),
+      new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.95 })
+    );
+    flameInner.position.set(0, fy + 0.34, -5.4);
+    g.add(flameOuter, flameInner);
+  } else if (mId === 8) {
+    // 08 La tienda de pociones: brillo esmeralda sobre el caldero
+    const cw = stationLocalToWorld(mission, 1.7, -5.3);
+    const cy = getTerrainY(cw.x, cw.z);
+    const potionGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0x38d9a9, transparent: true, opacity: 0.35, depthWrite: false })
+    );
+    potionGlow.position.set(1.7, cy + 0.95, -5.3);
+    g.add(potionGlow);
+  } else if (mId === 9) {
+    // 09 El corazon del reino (Talento y Cultura): monolito/estandarte oficial con el emblema de Bradesco
+    const ew = stationLocalToWorld(mission, 0, -5.6);
+    const ey = getTerrainY(ew.x, ew.z);
+    const emblemGroup = new THREE.Group();
+    emblemGroup.position.set(0, ey, -5.6);
+
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0xd8d3c8, roughness: 0.85 });
+    const redMat = new THREE.MeshStandardMaterial({ color: BRAND_PALETTE.red, roughness: 0.45 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6b84c, roughness: 0.35, metalness: 0.35 });
+
+    // Base escalonada de piedra
+    const base1 = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.30, 0.28, 8), stoneMat);
+    base1.position.y = 0.14;
+    base1.receiveShadow = true;
+    const base2 = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.88, 0.85, 8), stoneMat);
+    base2.position.y = 0.70;
+    base2.castShadow = true;
+    base2.receiveShadow = true;
+    emblemGroup.add(base1, base2);
+
+    // Medallon heraldico rojo con aro dorado
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.08, 10, 28), goldMat);
+    ring.position.y = 2.05;
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.14, 24), redMat);
+    disc.rotation.x = Math.PI / 2;
+    disc.position.y = 2.05;
+    disc.castShadow = true;
+    emblemGroup.add(ring, disc);
+
+    // Simbolo oficial Bradesco en ambas caras del medallon
+    const logoTex = new THREE.TextureLoader().load('./assets/branding/BRADESCO_SIMBOLO_2D_fdo_transparente.png');
+    logoTex.colorSpace = THREE.SRGBColorSpace;
+    const logoMat = new THREE.MeshBasicMaterial({ map: logoTex, transparent: true });
+    const logoFront = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), logoMat);
+    logoFront.position.set(0, 2.05, 0.085);
+    const logoBack = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), logoMat);
+    logoBack.position.set(0, 2.05, -0.085);
+    logoBack.rotation.y = Math.PI;
+    emblemGroup.add(logoFront, logoBack);
+
+    g.add(emblemGroup);
+  } else if (mId === 15) {
+    // 15 El oraculo de las voces (NPS): aura luminosa en el orbe
+    const ow = stationLocalToWorld(mission, 0, -5.2);
+    const oy = getTerrainY(ow.x, ow.z);
+    const aura = new THREE.Mesh(
+      new THREE.SphereGeometry(0.44, 12, 10),
+      new THREE.MeshBasicMaterial({ color: 0x74c0fc, transparent: true, opacity: 0.28, depthWrite: false })
+    );
+    aura.position.set(0, oy + 1.32, -5.2);
+    g.add(aura);
+  } else if (mId === 17) {
+    // 17 El sendero de los 90 dias (Ruta 90): 3 hitos progresivos 30 · 60 · 90
+    const milestones = [
+      { label: '30', lx: -3.2, lz: -4.4, h: 1.05, color: '#e6b84c' },
+      { label: '60', lx: -0.4, lz: -4.6, h: 1.35, color: '#e67e22' },
+      { label: '90', lx: 3.4, lz: -4.8, h: 1.65, color: '#cc092f' }
+    ];
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x7a756c, roughness: 0.9 });
+    for (const ms of milestones) {
+      const mw = stationLocalToWorld(mission, ms.lx, ms.lz);
+      const my = getTerrainY(mw.x, mw.z);
+      const mg = new THREE.Group();
+      mg.position.set(ms.lx, my, ms.lz);
+
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.46, ms.h, 0.28), stoneMat);
+      post.position.y = ms.h * 0.5;
+      post.castShadow = true;
+      post.receiveShadow = true;
+      mg.add(post);
+
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = ms.color;
+      ctx.fillRect(0, 0, 128, 128);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(6, 6, 116, 116);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 54px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ms.label, 64, 52);
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('DÍAS', 64, 96);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const plaque = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.42, 0.42),
+        new THREE.MeshBasicMaterial({ map: tex })
+      );
+      plaque.position.set(0, ms.h - 0.30, 0.145);
+      mg.add(plaque);
+      g.add(mg);
+    }
+  }
+
   g.userData.mixers = stationMixers;
   return g;
 }
 
 
 // ── Ultra-Performance GPU Instanced Mesh Generator ───────────────────────────
+const instancedMaterialCache = new Map();
 
 async function createInstancedGroup(path, transforms) {
   if (!transforms || !transforms.length) return null;
@@ -3084,6 +970,12 @@ async function createInstancedGroup(path, transforms) {
   const centerZ = (sceneBox.max.z + sceneBox.min.z) * 0.5;
   const offsetY = -sceneBox.min.y;
   const isFlatPath = sizeY < 0.25;
+  let maxInstHeight = 0;
+  for (let i = 0; i < transforms.length; i++) {
+    if (transforms[i].height > maxInstHeight) maxInstHeight = transforms[i].height;
+  }
+  // Solo arboles (>= 2.2m) proyectan sombra; hierba, flores, helechos, arbustos y piedras bajas no saturan el shadow map
+  const castsTreeShadow = !isFlatPath && maxInstHeight >= 2.2;
 
   const meshEntries = [];
   const rootInverse = new THREE.Matrix4().copy(gltf.scene.matrixWorld).invert();
@@ -3100,17 +992,22 @@ async function createInstancedGroup(path, transforms) {
   dummy.add(subDummy);
   const finalMat = new THREE.Matrix4();
 
-  const buildSingleInstanced = (entry) => {
-    const mat = entry.mesh.material.clone();
-    if (entry.mesh.geometry?.attributes?.color) {
-      mat.vertexColors = true;
+  const buildSingleInstanced = (entry, entryIdx) => {
+    const matKey = `${path}::${entryIdx}`;
+    let mat = instancedMaterialCache.get(matKey);
+    if (!mat) {
+      mat = entry.mesh.material.clone();
+      if (entry.mesh.geometry?.attributes?.color) {
+        mat.vertexColors = true;
+      }
+      mat.roughness = 0.85;
+      mat.metalness = 0.0;
+      mat.envMapIntensity = 0.0;
+      instancedMaterialCache.set(matKey, mat);
     }
-    mat.roughness = 0.85;
-    mat.metalness = 0.0;
-    mat.envMapIntensity = 0.0;
 
     const instancedMesh = new THREE.InstancedMesh(entry.mesh.geometry, mat, transforms.length);
-    instancedMesh.castShadow = !isFlatPath;
+    instancedMesh.castShadow = castsTreeShadow;
     instancedMesh.receiveShadow = true;
 
     for (let i = 0; i < transforms.length; i++) {
@@ -3141,12 +1038,12 @@ async function createInstancedGroup(path, transforms) {
   };
 
   if (meshEntries.length === 1) {
-    return buildSingleInstanced(meshEntries[0]);
+    return buildSingleInstanced(meshEntries[0], 0);
   }
 
   const holder = new THREE.Group();
-  for (const entry of meshEntries) {
-    holder.add(buildSingleInstanced(entry));
+  for (let i = 0; i < meshEntries.length; i++) {
+    holder.add(buildSingleInstanced(meshEntries[i], i));
   }
   return holder;
 }
@@ -3223,7 +1120,7 @@ export class ProgressiveWorldStreamer {
         if (lz >= 8.5 && lz <= 16.0 && Math.abs(lx) < 6.5) return true;
 
         // 3. Buffer de seguridad radial en el centro de la estacion
-        const coreRad = (m.id === 17) ? 14.0 : 8.0;
+        const coreRad = (m.id === 18 || m.type === 'castle') ? 14.0 : 8.0;
         if (Math.hypot(dx, dz) < coreRad) return true;
       }
       return false;
@@ -3867,8 +1764,6 @@ export class ProgressiveWorldStreamer {
         }
       }
     }
-    this.animalSpawns.forEach(s => allPaths.add(ASSETS.animals[s.type] || ASSETS.animals.deer));
-
     await Promise.allSettled(Array.from(allPaths).map(p => loadModel(p)));
 
     let totalBuckets = 0, loaded = 0;
@@ -3895,43 +1790,11 @@ export class ProgressiveWorldStreamer {
       }
     }
 
-    // Spawn Wildlife
-    for (const s of this.animalSpawns) {
-      const y = this.getTerrainY(s.pos[0], s.pos[1]);
-      const path = ASSETS.animals[s.type] || ASSETS.animals.deer;
-      const inst = await instantiate(path, s.height, true);
-      if (!inst) continue;
-
-      inst.position.set(s.pos[0], y, s.pos[1]);
-      inst.rotation.y = Math.random() * Math.PI * 2;
-      inst.userData.baseY = y;
-      inst.userData.baseRotY = inst.rotation.y;
-      inst.userData.animPhase = Math.random() * 10;
-      this.scene.add(inst);
-      this.roamingAnimals = this.roamingAnimals || [];
-      this.roamingAnimals.push(inst);
-
-      if (inst.userData.animations?.length) {
-        const animTarget = inst.children[0] || inst;
-        const mixer = new THREE.AnimationMixer(animTarget);
-        const safeClip = inst.userData.animations.find(a => {
-          const name = a.name.toLowerCase();
-          return (name.includes('idle') || name.includes('eating') || name.includes('walk')) && !name.includes('death') && !name.includes('attack');
-        }) || inst.userData.animations[0];
-
-        if (safeClip && !safeClip.name.toLowerCase().includes('death')) {
-          mixer.clipAction(safeClip).play();
-          inst.userData.mixer = mixer;
-          this.mixers.push(mixer);
-        }
-      }
-    }
-
-    // Spawn Sky Birds
+    // Spawn Sky Birds (geometria ultra ligera)
     const birdMat = new THREE.MeshStandardMaterial({ color: 0xf0f6fa, roughness: 0.7, metalness: 0.0 });
     for (const b of this.birdSpawns) {
       const birdHolder = new THREE.Group();
-      
+
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.75, 4), birdMat);
       body.rotation.x = Math.PI / 2;
       birdHolder.add(body);
@@ -3951,6 +1814,47 @@ export class ProgressiveWorldStreamer {
       birdHolder.userData = { ...b, wingL, wingR };
       this.scene.add(birdHolder);
       this.birds.push(birdHolder);
+    }
+
+    // Cargar fauna silvestre en segundo plano sin bloquear el arranque del mapa
+    this.spawnWildlifeBackground();
+  }
+
+  async spawnWildlifeBackground() {
+    const animalPaths = new Set();
+    this.animalSpawns.forEach(s => animalPaths.add(ASSETS.animals[s.type] || ASSETS.animals.deer));
+    await Promise.allSettled(Array.from(animalPaths).map(p => loadModel(p)));
+
+    for (const s of this.animalSpawns) {
+      const y = this.getTerrainY(s.pos[0], s.pos[1]);
+      const path = ASSETS.animals[s.type] || ASSETS.animals.deer;
+      const inst = await instantiate(path, s.height, s.height >= 1.1);
+      if (!inst) continue;
+
+      inst.position.set(s.pos[0], y, s.pos[1]);
+      inst.rotation.y = Math.random() * Math.PI * 2;
+      inst.userData.baseY = y;
+      inst.userData.baseRotY = inst.rotation.y;
+      inst.userData.animPhase = Math.random() * 10;
+      inst.visible = false;
+      this.scene.add(inst);
+      this.roamingAnimals = this.roamingAnimals || [];
+      this.roamingAnimals.push(inst);
+
+      if (inst.userData.animations?.length) {
+        const animTarget = inst.children[0] || inst;
+        const mixer = new THREE.AnimationMixer(animTarget);
+        const safeClip = inst.userData.animations.find(a => {
+          const name = a.name.toLowerCase();
+          return (name.includes('idle') || name.includes('eating') || name.includes('walk')) && !name.includes('death') && !name.includes('attack');
+        }) || inst.userData.animations[0];
+
+        if (safeClip && !safeClip.name.toLowerCase().includes('death')) {
+          mixer.clipAction(safeClip).play();
+          inst.userData.mixer = mixer;
+          this.mixers.push(mixer);
+        }
+      }
     }
   }
 
@@ -4371,7 +2275,7 @@ export function createHumanoidCharacter(player, index, mission, getTerrainY, tar
   const target = targetMission || mission;
   const targetId = Number(target.id);
   const isStationSitting = false;
-  const isPodiumChamp = (targetId === 17 || target.type === 'castle') && typeof player.podiumRank === 'number' && player.podiumRank < 3;
+  const isPodiumChamp = (targetId === 18 || target.type === 'castle') && typeof player.podiumRank === 'number' && player.podiumRank < 3;
 
   // 1. Animated 3D Polyfork Character directly on terrain (no base ring, no floating elements)
   const heroModel = createHeroModel(player.avatarId || 'paladin', player.color || '#cc092f', {
@@ -4386,10 +2290,10 @@ export function createHumanoidCharacter(player, index, mission, getTerrainY, tar
   function calcStationSlot(m, idx) {
     const totalInGroup = Math.max(1, (player.totalInStation || 4));
     const mId = Number(m.id);
-    const isCastle = mId === 17 || m.type === 'castle';
+    const isCastle = mId === 18 || m.type === 'castle';
     const yaw = stationYaw(m);
 
-    // Podio de campeones del Bastion (sobre los estrados de la estacion 17)
+    // Podio de campeones del Portal de la Victoria (sobre los estrados de la estacion 18)
     if (isCastle && typeof player.podiumRank === 'number' && player.podiumRank < 3) {
       const ps = PODIUM_SLOTS[player.podiumRank];
       const w = stationLocalToWorld(m, ps.ox, ps.oz);
