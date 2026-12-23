@@ -97,19 +97,23 @@
     "4": {
       "items": [
         {
-          "id": "ensala_4_1",
+          "id": "cap_4_1",
           "order": 1,
-          "type": "ensala",
-          "title": "Círculo de Bienvenida & Integración",
-          "desc": "Dinámica grupal de presentación e integración en sala",
+          "type": "video",
+          "title": "Historia de Bradesco México",
+          "file": "assets/media/station_04/01_BRADESCO_MEXICO.mp4",
+          "desc": "Cápsula de Video · Breve historia y origen de Bradesco México",
+          "badge": "Cápsula",
+          "xp": 50
+        },
+        {
+          "id": "img_4_2",
+          "order": 2,
+          "type": "image",
+          "title": "Bienvenida, Presentaciones y Agenda (Provisional)",
+          "file": "assets/media/station_04/02_imagen_provisional.png",
+          "desc": "Imagen estática en sala · Espacio provisional listo para reemplazar",
           "badge": "En Sala",
-          "protocol": "Dinámica presencial en sala con todo el grupo: ronda de bienvenida, presentación de cada nuevo aventurero compartiendo su rol y lo que más le entusiasma de integrarse a Bradesco, seguido de la explicación detallada de la agenda del día.",
-          "keypoints": [
-            "Bienvenida formal al grupo y rompehielos de integración",
-            "Presentaciones breves: nombre, área, rol y aficiones personales",
-            "Conversación guiada: ¿Qué es lo que más te entusiasma de tu nueva etapa?",
-            "Explicación de la agenda del día y resolución de dudas iniciales"
-          ],
           "xp": 50
         }
       ]

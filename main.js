@@ -4360,6 +4360,34 @@ function renderMediaStageItem(item, stationId, itemIndex, playlist) {
     img.src = encodedUrl;
     img.alt = item.title;
     mediaContentWrap.appendChild(img);
+
+    const alreadyDone = isCapsuleCompleted(sId, currentIdx, item);
+    const doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'image-stage-complete-btn';
+    doneBtn.style.cssText = [
+      'position:absolute',
+      'right:18px',
+      'bottom:18px',
+      'padding:10px 18px',
+      'border-radius:999px',
+      'border:1px solid rgba(255,255,255,0.28)',
+      'background:' + (alreadyDone ? 'rgba(20,138,76,0.92)' : 'rgba(204,9,47,0.92)'),
+      'color:#fff',
+      'font-weight:700',
+      'font-size:13px',
+      'cursor:pointer',
+      'box-shadow:0 8px 22px rgba(0,0,0,0.35)',
+      'backdrop-filter:blur(6px)',
+      'transition:transform .15s ease, background .2s ease'
+    ].join(';');
+    doneBtn.textContent = alreadyDone ? '✓ Tema en sala completado' : '✓ Marcar tema completado';
+    doneBtn.onclick = () => {
+      markCapsuleCompleted(sId, currentIdx, currentList);
+      doneBtn.style.background = 'rgba(20,138,76,0.92)';
+      doneBtn.textContent = '✓ Tema en sala completado';
+    };
+    mediaContentWrap.appendChild(doneBtn);
   } else if (item.type === 'pdf') {
     const iframe = document.createElement('iframe');
     iframe.className = 'media-pdf-element';
