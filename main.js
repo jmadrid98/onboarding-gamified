@@ -4573,7 +4573,24 @@ async function openStationMediaHub(stationId) {
 
   if (mediaHubItemsList) {
     mediaHubItemsList.innerHTML = '';
+    const sectionCounts = {};
+    playlist.forEach(it => {
+      if (it.section) sectionCounts[it.section] = (sectionCounts[it.section] || 0) + 1;
+    });
+    let lastSection = null;
     playlist.forEach((item, idx) => {
+      if (item.section && item.section !== lastSection) {
+        const secEl = document.createElement('div');
+        secEl.className = `media-playlist-section-header ${lastSection === null ? 'first' : ''}`;
+        secEl.innerHTML = `
+          <span class="section-dot"></span>
+          <span class="section-label">${item.section}</span>
+          <span class="section-line"></span>
+          <span class="section-count">${sectionCounts[item.section] || 1}</span>
+        `;
+        mediaHubItemsList.appendChild(secEl);
+        lastSection = item.section;
+      }
       const orderNum = idx + 1;
       const numStr = String(orderNum).padStart(2, '0');
       const card = document.createElement('div');

@@ -1589,6 +1589,50 @@ dialog.media-hub-dialog[open] {
   border-radius: 3px;
 }
 
+/* Subtitulos separadores de tema dentro del modulo (ej. Proteccion Civil, Vestimenta, FRPS) */
+.media-playlist-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 2px 2px;
+  padding: 4px 2px;
+  user-select: none;
+}
+.media-playlist-section-header.first {
+  margin-top: 2px;
+}
+.media-playlist-section-header .section-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #CC092F;
+  flex-shrink: 0;
+}
+.media-playlist-section-header .section-label {
+  font-family: var(--body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #900F15;
+  white-space: nowrap;
+}
+.media-playlist-section-header .section-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(204, 9, 47, 0.16);
+}
+.media-playlist-section-header .section-count {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #CC092F;
+  background: #FFF1F2;
+  border: 1px solid rgba(204, 9, 47, 0.18);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
 .media-playlist-item {
   display: flex;
   align-items: center;

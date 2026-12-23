@@ -182,8 +182,9 @@
         {
           "id": "cap_7_1",
           "order": 1,
+          "section": "Protección Civil",
           "type": "video",
-          "title": "Protección Civil: Prevención y Preparación",
+          "title": "Prevención y Preparación",
           "file": "assets/media/station_07/01_Proteccion_Civil_Cap1.mp4",
           "desc": "Cápsula 01 · Protocolo de emergencias, rutas, alarmas, extintores y simulacros",
           "badge": "Cápsula",
@@ -192,8 +193,9 @@
         {
           "id": "cap_7_2",
           "order": 2,
+          "section": "Protección Civil",
           "type": "video",
-          "title": "Protección Civil: Incendios y Evacuación",
+          "title": "Incendios y Evacuación",
           "file": "assets/media/station_07/02_Proteccion_Civil_Cap2.mp4",
           "desc": "Cápsula 02 · Incendio incipiente vs. libre combustión, alarma y salida ante humo",
           "badge": "Cápsula",
@@ -202,8 +204,9 @@
         {
           "id": "cap_7_3",
           "order": 3,
+          "section": "Protección Civil",
           "type": "video",
-          "title": "Protección Civil: Protocolo en Caso de Sismo",
+          "title": "Protocolo en Caso de Sismo",
           "file": "assets/media/station_07/03_Proteccion_Civil_Cap3.mp4",
           "desc": "Cápsula 03 · Zona de seguridad, calma y evacuación guiada por brigadistas",
           "badge": "Cápsula",
@@ -212,8 +215,9 @@
         {
           "id": "cap_7_4",
           "order": 4,
+          "section": "Protección Civil",
           "type": "video",
-          "title": "Protección Civil: Puntos de Reunión y Planos",
+          "title": "Puntos de Reunión y Planos",
           "file": "assets/media/station_07/04_Proteccion_Civil_Cap4.mp4",
           "desc": "Cápsula 04 · Identificación de área, recorridos señalizados y punto de reunión asignado",
           "badge": "Cápsula",
@@ -222,8 +226,9 @@
         {
           "id": "cap_7_5",
           "order": 5,
+          "section": "Protección Civil",
           "type": "video",
-          "title": "Protección Civil: Las 4 Brigadas de Emergencia",
+          "title": "Las 4 Brigadas de Emergencia",
           "file": "assets/media/station_07/05_Proteccion_Civil_Cap5.mp4",
           "desc": "Cápsula 05 · Evacuación, búsqueda y rescate, primeros auxilios y combate de incendios",
           "badge": "Cápsula",
@@ -232,10 +237,33 @@
         {
           "id": "cap_7_6",
           "order": 6,
+          "section": "Código de Vestimenta",
           "type": "video",
-          "title": "Código de Vestimenta",
+          "title": "Lineamientos de Vestimenta Corporativa",
           "file": "assets/media/station_07/06_Codigo_de_Vestimenta.mp4",
-          "desc": "Cápsula 06 · Lineamientos de vestimenta corporativa, seguridad e imagen profesional",
+          "desc": "Cápsula 06 · Vestimenta profesional, seguridad e imagen corporativa",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_7",
+          "order": 7,
+          "section": "Factores de Riesgo Psicosocial",
+          "type": "video",
+          "title": "Comprender los Factores de Riesgo Psicosocial",
+          "file": "assets/media/station_07/07_C01_Comprender_Factores_Riesgo_Psicosocial.mp4",
+          "desc": "Cápsula 07 · Qué son los factores de riesgo psicosocial y su prevención",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_8",
+          "order": 8,
+          "section": "Factores de Riesgo Psicosocial",
+          "type": "video",
+          "title": "Reconocer los Factores del Entorno Laboral",
+          "file": "assets/media/station_07/08_C02_Reconocer_Factores_Entorno_Laboral.mp4",
+          "desc": "Cápsula 08 · Identificación y cuidado del entorno organizacional favorable",
           "badge": "Cápsula",
           "xp": 35
         }
