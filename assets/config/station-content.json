@@ -241,6 +241,80 @@
         }
       ]
     },
+    "13": {
+      "items": [
+        {
+          "id": "cap_13_1",
+          "order": 1,
+          "type": "video",
+          "title": "Código de Ética: Introducción",
+          "file": "assets/media/station_13/01_Codigo_de_Etica_Intro_4K.mp4",
+          "desc": "Cápsula 01 · Principios generales de nuestro Código de Ética",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_13_2",
+          "order": 2,
+          "type": "video",
+          "title": "Nuestros Valores en Acción",
+          "file": "assets/media/station_13/02_Nuestros_Valores_en_Accion_4K.mp4",
+          "desc": "Cápsula 02 · Cómo vivimos los valores corporativos en el día a día",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_13_3",
+          "order": 3,
+          "type": "video",
+          "title": "Tolerancia Cero a la Corrupción",
+          "file": "assets/media/station_13/03_Tolerancia_Cero_Corrupcion_4K.mp4",
+          "desc": "Cápsula 03 · Prevención de fraude, soborno y prácticas indebidas",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_13_4",
+          "order": 4,
+          "type": "video",
+          "title": "Conflicto de Intereses",
+          "file": "assets/media/station_13/04_Conflicto_de_Intereses_4K.mp4",
+          "desc": "Cápsula 04 · Identificación, declaración y manejo de conflictos de interés",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_13_5",
+          "order": 5,
+          "type": "video",
+          "title": "Seguridad y Confidencialidad",
+          "file": "assets/media/station_13/05_Seguridad_y_Confidencialidad_4K.mp4",
+          "desc": "Cápsula 05 · Resguardo de la información y datos confidenciales",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_13_6",
+          "order": 6,
+          "type": "video",
+          "title": "Ambiente Seguro y Respetuoso",
+          "file": "assets/media/station_13/06_Ambiente_Seguro_y_Respetuoso_4K.mp4",
+          "desc": "Cápsula 06 · Convivencia, inclusión y respeto en el entorno laboral",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_13_7",
+          "order": 7,
+          "type": "video",
+          "title": "Ventana de Atención",
+          "file": "assets/media/station_13/07_Ventana_de_Atencion_4K.mp4",
+          "desc": "Cápsula 07 · Canal oficial y confidencial de consultas y reportes éticos",
+          "badge": "Cápsula",
+          "xp": 35
+        }
+      ]
+    },
     "16": {
       "items": [
         {

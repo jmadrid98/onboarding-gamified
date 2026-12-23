@@ -804,11 +804,23 @@ hr{width:100%;border:0;border-top:1px solid rgba(15,23,42,.06)}
   border: 1px solid rgba(255, 255, 255, 0.25);
   padding: 8px;
 }
+.crest.bradesco-crest.impulso-crest {
+  width: 68px;
+  height: 50px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
 .crest-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.crest.impulso-crest .crest-img {
+  filter: none;
 }
 
 /* Modo Pantalla Completa / Menú Lateral Oculto: Expande el mapa al 100% */
