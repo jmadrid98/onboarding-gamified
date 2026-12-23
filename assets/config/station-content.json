@@ -67,29 +67,23 @@
     "3": {
       "items": [
         {
-          "id": "ensala_3_1",
+          "id": "img_3_1",
           "order": 1,
-          "type": "ensala",
-          "title": "Firma de Contrato y Beneficios",
-          "desc": "Formalización legal del pacto laboral y alta de expediente en sala",
+          "type": "image",
+          "title": "Firmando tu contrato y documentos",
+          "file": "assets/media/station_03/01_M3_Contrato_PropB.png",
+          "desc": "Imagen estática en sala · Firma del contrato, trámites administrativos, nómina y beneficios",
           "badge": "En Sala",
-          "protocol": "Revisión y firma física autógrafa de los documentos contractuales con el equipo de Recursos Humanos. Se entregará copia de tu contrato individual de trabajo y se detallará la póliza de seguro de gastos médicos mayores, vales de despensa y prestaciones superiores a la ley.",
-          "keypoints": [
-            "Firma física autógrafa del contrato individual de trabajo por tiempo indeterminado",
-            "Alta formal ante el IMSS y conformación de expediente laboral corporativo",
-            "Explicación a detalle del paquete de beneficios y prestaciones superiores",
-            "Póliza de seguro de gastos médicos mayores, seguro de vida y vales de despensa"
-          ],
-          "xp": 60
+          "xp": 50
         },
         {
-          "id": "doc_3_1",
+          "id": "cap_3_2",
           "order": 2,
-          "type": "image",
-          "title": "Catálogo de Beneficios y Prestaciones",
-          "file": "assets/media/station_01/03_Descrubre los beneficios.png",
-          "desc": "Infografía Visual · Resumen de prestaciones corporativas",
-          "badge": "Infografía",
+          "type": "video",
+          "title": "Cápsula de Nómina y Beneficios (Provisional)",
+          "file": "assets/media/station_01/01_Introduccion.mp4",
+          "desc": "Video genérico provisional · Pendiente de reemplazar por cápsula definitiva",
+          "badge": "Cápsula",
           "xp": 40
         }
       ]
