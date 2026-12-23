@@ -5,64 +5,8 @@
       "items": []
     },
     "2": {
-      "items": [
-        {
-          "id": "ensala_2_1",
-          "order": 1,
-          "type": "ensala",
-          "title": "Entrega de Equipos en Sala",
-          "desc": "Entrega presencial del kit tecnológico corporativo y credencial",
-          "badge": "En Sala",
-          "protocol": "El facilitador y el equipo de IT harán entrega formal de tus herramientas de trabajo en la sala. Por favor verifica que tu laptop encienda correctamente, que tu credencial física funcione en los accesos y que recibas tu cargador y kit de bienvenida.",
-          "keypoints": [
-            "Laptop corporativa configurada con antivirus y perfil de seguridad",
-            "Credencial física de acceso al edificio y oficinas corporativas",
-            "Periféricos tech (cargador de corriente, mouse y adaptadores)",
-            "Kit de bienvenida institucional Bradesco"
-          ],
-          "xp": 50
-        },
-        {
-          "id": "chk_2_1",
-          "order": 2,
-          "type": "checklist",
-          "isChecklist": true,
-          "title": "Checklist de Verificación de Equipos",
-          "subtitle": "Comprobación de herramientas recibidas",
-          "desc": "Valida junto al facilitador cada uno de los elementos entregados en sala.",
-          "xp": 40,
-          "items": [
-            {
-              "key": "eq_lap",
-              "num": "01",
-              "title": "Laptop Corporativa",
-              "desc": "Equipo encendido y acceso al sistema operativo comprobado",
-              "checkText": "Laptop verificada y funcionando"
-            },
-            {
-              "key": "eq_cred",
-              "num": "02",
-              "title": "Credencial Física",
-              "desc": "Tarjeta de acceso corporativa probada en lectores del edificio",
-              "checkText": "Credencial activa y asignada"
-            },
-            {
-              "key": "eq_peri",
-              "num": "03",
-              "title": "Periféricos Tech",
-              "desc": "Cargador de corriente original y cables de conexión",
-              "checkText": "Periféricos completos en estuche"
-            },
-            {
-              "key": "eq_kit",
-              "num": "04",
-              "title": "Kit de Bienvenida",
-              "desc": "Material institucional, libreta, pluma y distintivos",
-              "checkText": "Kit de bienvenida recibido"
-            }
-          ]
-        }
-      ]
+      "noContent": true,
+      "items": []
     },
     "3": {
       "items": [
@@ -115,61 +59,20 @@
     "5": {
       "items": [
         {
-          "id": "cap_5_1",
+          "id": "img_5_1",
           "order": 1,
-          "type": "video",
-          "title": "Historia y Propósito de Bradesco",
-          "file": "assets/media/station_01/01_Introduccion.mp4",
-          "desc": "Cápsula de Video · Origen, trayectoria y pilares estratégicos",
-          "badge": "Video",
-          "xp": 45
-        },
-        {
-          "id": "ensala_5_1",
-          "order": 2,
-          "type": "ensala",
-          "title": "Cultura, Valores y Diálogo en Sala",
-          "desc": "Sesión presencial de profundización cultural con el facilitador",
+          "type": "image",
+          "title": "Humand, instalaciones y comedor (En sitio)",
+          "file": "assets/media/station_05/01_imagen_en_sitio.png",
+          "desc": "Imagen estática en sitio · Recorrido presencial por instalaciones, comedor y app Humand",
           "badge": "En Sala",
-          "protocol": "Espacio presencial conducido por el facilitador en sala para profundizar en la cultura corporativa, los pilares estratégicos de la compañía y responder preguntas sobre nuestra visión compartida.",
-          "keypoints": [
-            "Pilares estratégicos y valores que orientan nuestro trabajo diario",
-            "Trayectoria y liderazgo de Bradesco en el sector financiero",
-            "Compromiso con la experiencia de nuestros clientes y el talento interno",
-            "Sesión de diálogo abierto y preguntas con el facilitador en sala"
-          ],
-          "xp": 45
-        },
-        {
-          "id": "eval_5_mid",
-          "type": "eval",
-          "isEval": true,
-          "evalType": "mid",
-          "title": "Evaluación: Pilares y Cultura Bradesco",
-          "question": "¿Qué valor refleja de manera prioritaria el actuar ético y el compromiso con nuestros clientes?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Integridad, transparencia y enfoque centrado en las personas."
-            },
-            {
-              "id": "B",
-              "text": "Buscar atajos sin considerar las políticas de cumplimiento."
-            },
-            {
-              "id": "C",
-              "text": "Trabajar de forma aislada sin comunicación con el equipo."
-            },
-            {
-              "id": "D",
-              "text": "Desatender los comentarios y necesidades de los usuarios."
-            }
-          ],
-          "correct": "A",
-          "explanation": "La integridad y el enfoque en las personas son los pilares fundamentales que guían cada decisión en Bradesco México.",
           "xp": 50
         }
       ]
+    },
+    "6": {
+      "noContent": true,
+      "items": []
     },
     "7": {
       "items": [
@@ -262,6 +165,10 @@
           "xp": 35
         }
       ]
+    },
+    "11": {
+      "noContent": true,
+      "items": []
     },
     "13": {
       "items": [
