@@ -70,8 +70,8 @@ window.dismissBoot = dismissBoot;
 
 // ── Mission Checkpoints Catalog (18 Official Onboarding Stations - Kingdom Map) ──
 const SEED = [
-  { id: 0, name: 'Equipa a tu personaje', desc: 'Recepción del personal interno, orientación inicial y entrega del equipo preparado con anticipación.', region: 'Las puertas del reino', schedule: '8:45–9:05', x: -395, z: 105, baseY: 1.0, type: 'welcome', hidden: true },
-  { id: 1, name: 'Equipa a tu personaje', desc: 'Recepción del personal interno, orientación inicial y entrega del equipo preparado con anticipación.', region: 'Las puertas del reino', schedule: '8:45–9:05', x: -395, z: 105, baseY: 1.0, type: 'welcome' },
+  { id: 0, name: 'Equipa a tu personaje', desc: 'Recepción del personal interno, orientación inicial y entrega del equipo preparado con anticipación.', region: 'Las puertas del reino', schedule: '8:45–9:05', x: -395, z: 105, baseY: 1.0, type: 'welcome', hidden: true, noContent: true },
+  { id: 1, name: 'Equipa a tu personaje', desc: 'Recepción del personal interno, orientación inicial y entrega del equipo preparado con anticipación.', region: 'Las puertas del reino', schedule: '8:45–9:05', x: -395, z: 105, baseY: 1.0, type: 'welcome', noContent: true },
   { id: 2, name: 'Consigue tu primer equipamiento', desc: 'Recepción de becarios, orientación inicial y entrega del equipo preparado con anticipación.', region: 'La aldea de los aprendices', schedule: '9:05–9:45', x: -340, z: 25, baseY: 1.8, type: 'apprentice' },
   { id: 3, name: 'Firma el pergamino', desc: 'Firma del contrato y explicación de los trámites administrativos, la nómina y los beneficios del contrato.', region: 'La cámara de los pactos', schedule: '9:05–9:45', x: -285, z: -50, baseY: 2.8, type: 'sanctuary' },
   { id: 4, name: 'Descubre el origen del reino', desc: 'Breve historia de Bradescard, bienvenida y presentaciones. El grupo comparte qué le entusiasma y revisa la agenda del día.', region: 'El salón de las leyendas', schedule: '9:45–10:05', x: -220, z: -115, baseY: 4.5, type: 'history' },
@@ -2141,21 +2141,45 @@ async function syncStationMediaFromAPI() {
 // Initial sync
 syncStationMediaFromAPI();
 
+function stationHasNoContent(stationId) {
+  const sId = Number(stationId);
+  const q = getMission(sId);
+  if (q && q.noContent) return true;
+  if (typeof STATION_CONTENT !== 'undefined' && STATION_CONTENT && STATION_CONTENT[sId]) {
+    const cfg = STATION_CONTENT[sId];
+    if (cfg.noContent) return true;
+    if (Array.isArray(cfg.items) && cfg.items.length === 0) return true;
+  }
+  return false;
+}
+
 function updateStationMediaTrigger() {
   const mapMediaTrigger = document.getElementById('mapStationMediaTrigger');
   if (!mapMediaTrigger) return;
-  // If camera is currently in flight / travel or in base camp or in overview 3D map, keep hidden
-  if (travel || current === 0 || overview3DMode) {
+  // If camera is currently in flight / travel, in overview 3D map, or station has no content module, keep hidden
+  if (travel || current === 0 || overview3DMode || stationHasNoContent(current)) {
     mapMediaTrigger.style.display = 'none';
     return;
   }
-  const stationMediaItems = (STATION_MEDIA && STATION_MEDIA[current]) ? STATION_MEDIA[current] : (DEFAULT_STATION_MEDIA[current] || []);
-  const totalCapsules = stationMediaItems.length + 2; // Media items + 2 integrated evaluations
+  const customItems = (typeof STATION_CONTENT !== 'undefined' && STATION_CONTENT && STATION_CONTENT[current] && Array.isArray(STATION_CONTENT[current].items))
+    ? STATION_CONTENT[current].items
+    : null;
+  let totalCapsules = 0;
+  if (customItems) {
+    totalCapsules = customItems.length;
+  } else {
+    const stationMediaItems = (STATION_MEDIA && STATION_MEDIA[current]) ? STATION_MEDIA[current] : (DEFAULT_STATION_MEDIA[current] || []);
+    totalCapsules = stationMediaItems.length + 2; // Media items + 2 integrated evaluations
+  }
+  if (totalCapsules <= 0) {
+    mapMediaTrigger.style.display = 'none';
+    return;
+  }
   mapMediaTrigger.style.display = 'block';
   const badge = document.getElementById('mapMediaCountBadge');
   if (badge) badge.textContent = totalCapsules;
   const tag = document.getElementById('mapMediaStationTag');
-  if (tag) tag.textContent = `MISIÓN ${String(current).padStart(2, '0')} · CÁPSULAS`;
+  if (tag) tag.textContent = `MISIÓN ${String(current).padStart(2, '0')} · CONTENIDO`;
 }
 
 function updateStationEvaluationsUI() {
@@ -4372,6 +4396,7 @@ function renderMediaStageItem(item, stationId, itemIndex, playlist) {
 
 async function openStationMediaHub(stationId) {
   const sId = Number(stationId) || current || 1;
+  if (stationHasNoContent(sId)) return;
   const stationEvals = evaluations[sId] || DEFAULT_EVALUATIONS[sId] || DEFAULT_EVALUATIONS[1] || {};
   const q = getMission(sId);
 
@@ -5645,18 +5670,33 @@ let contentAdminActiveStation = 1;
 let contentAdminActiveItemIdx = -1;
 
 async function loadStationContentConfig() {
+  let loaded = false;
   try {
-    const res = await fetch('/api/content');
+    const res = await fetch('/api/content', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (data && data.stations) {
         STATION_CONTENT = data.stations;
+        loaded = true;
       }
     }
-  } catch (err) {
-    console.warn('loadStationContentConfig error:', err);
+  } catch (err) {}
+
+  if (!loaded) {
+    try {
+      const resStatic = await fetch('./assets/config/station-content.json', { cache: 'no-store' });
+      if (resStatic.ok) {
+        const data = await resStatic.json();
+        if (data && data.stations) {
+          STATION_CONTENT = data.stations;
+        }
+      }
+    } catch (err) {
+      console.warn('loadStationContentConfig error:', err);
+    }
   }
 
+  updateStationMediaTrigger();
   await refreshMediaCatalog();
 }
 
@@ -5690,6 +5730,8 @@ function populateCatalogDropdown() {
 }
 
 function getDefaultStationItems(sId) {
+  const q = getMission(sId);
+  if (q && q.noContent) return [];
   const stationEvals = evaluations[sId] || DEFAULT_EVALUATIONS[sId] || DEFAULT_EVALUATIONS[1] || {};
   const rawItems = (STATION_MEDIA && STATION_MEDIA[sId]) ? STATION_MEDIA[sId] : (DEFAULT_STATION_MEDIA[sId] || DEFAULT_STATION_MEDIA[1] || []);
   const sortedRaw = [...rawItems].sort((a, b) => (a.order || 0) - (b.order || 0));

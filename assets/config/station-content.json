@@ -1,57 +1,8 @@
 {
   "stations": {
     "1": {
-      "items": [
-        {
-          "id": "cap_1_1",
-          "order": 1,
-          "type": "video",
-          "title": "Orientación del Onboarding",
-          "file": "assets/media/station_01/01_Introduccion.mp4",
-          "desc": "Cápsula de Video · Bienvenida y ruta general de la aventura",
-          "badge": "Video",
-          "xp": 40
-        },
-        {
-          "id": "cap_1_2",
-          "order": 2,
-          "type": "video",
-          "title": "Ruta y Metas de la Expedición",
-          "file": "assets/media/station_01/02_Detalles.mp4",
-          "desc": "Cápsula de Video · Dinámicas, puntuación y estaciones",
-          "badge": "Video",
-          "xp": 40
-        },
-        {
-          "id": "eval_1_mid",
-          "type": "eval",
-          "isEval": true,
-          "evalType": "mid",
-          "title": "Evaluación Intermedia: Orientación Onboarding",
-          "question": "¿Cuál es el objetivo principal de este recorrido gamificado de Onboarding?",
-          "options": [
-            {
-              "id": "A",
-              "text": "Conocer de manera dinámica la cultura, herramientas, procesos y equipo de Bradesco México."
-            },
-            {
-              "id": "B",
-              "text": "Completar tareas sin leer las instrucciones del facilitador."
-            },
-            {
-              "id": "C",
-              "text": "Competir individualmente sin colaborar con los compañeros de expedición."
-            },
-            {
-              "id": "D",
-              "text": "Evitar el uso de las plataformas corporativas."
-            }
-          ],
-          "correct": "A",
-          "explanation": "El onboarding gamificado permite familiarizarse con todos los aspectos clave de Bradesco de forma colaborativa y memorable.",
-          "xp": 50
-        }
-      ]
+      "noContent": true,
+      "items": []
     },
     "2": {
       "items": [
