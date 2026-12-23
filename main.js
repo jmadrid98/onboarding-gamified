@@ -2116,6 +2116,8 @@ const DEFAULT_STATION_MEDIA = {
 };
 
 let STATION_MEDIA = Object.assign({}, DEFAULT_STATION_MEDIA);
+let STATION_CONTENT = {};
+let stationContentLoadPromise = null;
 
 async function syncStationMediaFromAPI() {
   try {
@@ -2140,6 +2142,7 @@ async function syncStationMediaFromAPI() {
 
 // Initial sync
 syncStationMediaFromAPI();
+stationContentLoadPromise = loadStationContentConfig();
 
 function stationHasNoContent(stationId) {
   const sId = Number(stationId);
@@ -4423,6 +4426,9 @@ function renderMediaStageItem(item, stationId, itemIndex, playlist) {
 }
 
 async function openStationMediaHub(stationId) {
+  if (stationContentLoadPromise) {
+    try { await stationContentLoadPromise; } catch (_) {}
+  }
   const sId = Number(stationId) || current || 1;
   if (stationHasNoContent(sId)) return;
   const stationEvals = evaluations[sId] || DEFAULT_EVALUATIONS[sId] || DEFAULT_EVALUATIONS[1] || {};
@@ -4448,7 +4454,8 @@ async function openStationMediaHub(stationId) {
             title: it.title,
             question: it.question,
             options: it.options || [],
-            correct: it.correct,
+            correct: it.correct || it.correctOption || 'A',
+            correctOption: it.correctOption || it.correct || 'A',
             xp: it.xp || 50,
             explanation: it.explanation || ''
           }
@@ -4937,7 +4944,8 @@ window.handleStageEvalOptionSelect = function(selectedOptionId) {
   if (!evalData) return;
 
   activeEvalContext.selectedOption = selectedOptionId;
-  const isCorrect = (selectedOptionId === evalData.correctOption);
+  const correctId = evalData.correctOption || evalData.correct || 'A';
+  const isCorrect = (selectedOptionId === correctId);
 
   const banner = document.getElementById('stageEvalResultBanner');
   const icon = document.getElementById('stageEvalResultIcon');
@@ -4958,7 +4966,7 @@ window.handleStageEvalOptionSelect = function(selectedOptionId) {
     }
   }
 
-  const correctOptObj = (evalData.options || []).find(o => o.id === evalData.correctOption);
+  const correctOptObj = (evalData.options || []).find(o => o.id === correctId);
   const correctDisplay = document.getElementById('stageEvalCorrectDisplay');
   if (correctDisplay) {
     correctDisplay.textContent = correctOptObj ? `Opción ${correctOptObj.id}: ${correctOptObj.text}` : 'Respuesta oficial';
@@ -5692,7 +5700,6 @@ loop();
 
 
 // ── Sistema de Administración Local de Contenidos & Cápsulas ──
-let STATION_CONTENT = {};
 let MEDIA_CATALOG = [];
 let contentAdminActiveStation = 1;
 let contentAdminActiveItemIdx = -1;
@@ -5725,7 +5732,7 @@ async function loadStationContentConfig() {
   }
 
   updateStationMediaTrigger();
-  await refreshMediaCatalog();
+  refreshMediaCatalog();
 }
 
 async function refreshMediaCatalog() {
@@ -5914,7 +5921,10 @@ function ensureStationContent(sId) {
   return STATION_CONTENT[sId].items;
 }
 
-window.openContentAdminModal = function(stationId) {
+window.openContentAdminModal = async function(stationId) {
+  if (stationContentLoadPromise) {
+    try { await stationContentLoadPromise; } catch (_) {}
+  }
   contentAdminActiveStation = Number(stationId) || current || 1;
   populateContentAdminStationSelect();
   renderContentAdminSequence();

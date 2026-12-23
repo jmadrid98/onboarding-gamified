@@ -176,6 +176,176 @@
           "xp": 50
         }
       ]
+    },
+    "7": {
+      "items": [
+        {
+          "id": "cap_7_1",
+          "order": 1,
+          "type": "video",
+          "title": "Protección Civil: Prevención y Preparación",
+          "file": "assets/media/station_07/01_Proteccion_Civil_Cap1.mp4",
+          "desc": "Cápsula 01 · Protocolo de emergencias, rutas, alarmas, extintores y simulacros",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_2",
+          "order": 2,
+          "type": "video",
+          "title": "Protección Civil: Incendios y Evacuación",
+          "file": "assets/media/station_07/02_Proteccion_Civil_Cap2.mp4",
+          "desc": "Cápsula 02 · Incendio incipiente vs. libre combustión, alarma y salida ante humo",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_3",
+          "order": 3,
+          "type": "video",
+          "title": "Protección Civil: Protocolo en Caso de Sismo",
+          "file": "assets/media/station_07/03_Proteccion_Civil_Cap3.mp4",
+          "desc": "Cápsula 03 · Zona de seguridad, calma y evacuación guiada por brigadistas",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_4",
+          "order": 4,
+          "type": "video",
+          "title": "Protección Civil: Puntos de Reunión y Planos",
+          "file": "assets/media/station_07/04_Proteccion_Civil_Cap4.mp4",
+          "desc": "Cápsula 04 · Identificación de área, recorridos señalizados y punto de reunión asignado",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_5",
+          "order": 5,
+          "type": "video",
+          "title": "Protección Civil: Las 4 Brigadas de Emergencia",
+          "file": "assets/media/station_07/05_Proteccion_Civil_Cap5.mp4",
+          "desc": "Cápsula 05 · Evacuación, búsqueda y rescate, primeros auxilios y combate de incendios",
+          "badge": "Cápsula",
+          "xp": 35
+        },
+        {
+          "id": "cap_7_6",
+          "order": 6,
+          "type": "video",
+          "title": "Código de Vestimenta",
+          "file": "assets/media/station_07/06_Codigo_de_Vestimenta.mp4",
+          "desc": "Cápsula 06 · Lineamientos de vestimenta corporativa, seguridad e imagen profesional",
+          "badge": "Cápsula",
+          "xp": 35
+        }
+      ]
+    },
+    "16": {
+      "items": [
+        {
+          "id": "cap_16_1",
+          "order": 1,
+          "type": "video",
+          "title": "¿Para qué existe un sindicato?",
+          "file": "assets/media/station_16/C01_Para_Que_Existe_Un_Sindicato.mp4",
+          "desc": "Cápsula 01 · Representación colectiva, diálogo y acuerdos formales",
+          "badge": "Cápsula",
+          "xp": 40
+        },
+        {
+          "id": "cap_16_2",
+          "order": 2,
+          "type": "video",
+          "title": "Dos contratos, funciones distintas",
+          "file": "assets/media/station_16/C02_Dos_Contratos_Funciones_Distintas.mp4",
+          "desc": "Cápsula 02 · Diferencia entre contrato individual y contrato colectivo",
+          "badge": "Cápsula",
+          "xp": 40
+        },
+        {
+          "id": "eval_16_mid",
+          "order": 3,
+          "type": "eval",
+          "isEval": true,
+          "evalType": "mid",
+          "title": "Evaluación Intermedia: Sindicato y Contratos",
+          "question": "¿Cuál es la diferencia principal entre el contrato individual y el contrato colectivo de trabajo?",
+          "options": [
+            {
+              "id": "A",
+              "text": "El contrato individual establece las condiciones particulares de cada persona, mientras que el contrato colectivo define condiciones y acuerdos aplicables al personal sindicalizado."
+            },
+            {
+              "id": "B",
+              "text": "El contrato colectivo sustituye por completo la relación formal con la empresa y elimina el contrato individual."
+            },
+            {
+              "id": "C",
+              "text": "Ambos contratos tienen exactamente la misma función y nunca regulan aspectos distintos."
+            },
+            {
+              "id": "D",
+              "text": "El contrato individual solo aplica durante la revisión salarial anual."
+            }
+          ],
+          "correct": "A",
+          "correctOption": "A",
+          "explanation": "El contrato individual regula las condiciones particulares de trabajo de cada persona, mientras que el contrato colectivo establece reglas, prestaciones y acuerdos colectivos para el personal sindicalizado.",
+          "xp": 50
+        },
+        {
+          "id": "cap_16_3",
+          "order": 4,
+          "type": "video",
+          "title": "La participación cuenta",
+          "file": "assets/media/station_16/C03_La_Participacion_Cuenta.mp4",
+          "desc": "Cápsula 03 · Participación informada, convocatorias y canales sindicales",
+          "badge": "Cápsula",
+          "xp": 40
+        },
+        {
+          "id": "cap_16_4",
+          "order": 5,
+          "type": "video",
+          "title": "¿Qué se revisa en una negociación?",
+          "file": "assets/media/station_16/C04_Que_Se_Revisa_En_Una_Negociacion.mp4",
+          "desc": "Cápsula 04 · Revisión salarial vs. contractual y confirmación en canales oficiales",
+          "badge": "Cápsula",
+          "xp": 40
+        },
+        {
+          "id": "eval_16_final",
+          "order": 6,
+          "type": "eval",
+          "isEval": true,
+          "evalType": "final",
+          "title": "Evaluación Final: Participación y Negociación Colectiva",
+          "question": "Durante una negociación colectiva, ¿qué distingue a una revisión salarial de una contractual y dónde debes confirmar los cambios oficiales?",
+          "options": [
+            {
+              "id": "A",
+              "text": "La revisión salarial se concentra en la remuneración y la contractual puede abordar prestaciones y otras condiciones colectivas; cualquier cambio debe confirmarse en el contrato colectivo vigente y los canales oficiales."
+            },
+            {
+              "id": "B",
+              "text": "Ambas revisiones tratan únicamente sobre horarios del comedor y se confirman mediante comentarios informales."
+            },
+            {
+              "id": "C",
+              "text": "La revisión contractual solo modifica el salario base y no requiere conocer la propuesta ni seguir la convocatoria."
+            },
+            {
+              "id": "D",
+              "text": "Los acuerdos se aplican sin negociación previa y sin comunicación oficial de la empresa."
+            }
+          ],
+          "correct": "A",
+          "correctOption": "A",
+          "explanation": "Distinguir entre revisión salarial y contractual permite comprender qué puede cambiar; además, participar comienza por informarse, evitar rumores y confirmar todo en el contrato colectivo vigente y canales oficiales.",
+          "xp": 75
+        }
+      ]
     }
   }
 }
